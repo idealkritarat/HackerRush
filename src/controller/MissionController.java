@@ -2,6 +2,7 @@ package controller;
 
 import java.util.ArrayList;
 
+import Utils.Effects;
 import gui.pane.MissionPane;
 import io.SoundManager;
 import javafx.application.Platform;
@@ -28,9 +29,9 @@ public class MissionController {
 	public static void hack() {
 		if (currentMission != null) {
 			currentMission.hack(GameController.getPlayer().getDamage());
-			SoundManager.playAttackSound();			
+			SoundManager.playAttackSound();
 		} else {
-			SoundManager.playErrorSound();
+//			SoundManager.playErrorSound();
 		}
 	}
 
@@ -42,6 +43,7 @@ public class MissionController {
 	}
 
 	public static void killMission() {
+		Effects.shakeAndFlashText(GameController.getGamePane().getHackPane().getGameTitle());
 		GameController.getPlayer().addMoney(currentMission.getMoneyReward());
 		GameController.getPlayer().addExperience(currentMission.getExperienceReward());
 		SoundManager.playMissionSuccessSound();
@@ -84,7 +86,7 @@ public class MissionController {
 						SoundManager.playNewMissionSound();
 					} else {
 						nextMissionTime -= 0.05;
-						
+
 					}
 					if (nextMissionTime < 0)
 						nextMissionTime = 0;

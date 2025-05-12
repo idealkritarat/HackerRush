@@ -30,6 +30,7 @@ import service.MissionService;
 
 public class HackPane extends VBox implements Updatable {
 
+	private Text gameTitle;
 	private Text timeLeft;
 	private Text healthAmount;
 	private PercentageBar healthBar;
@@ -42,7 +43,7 @@ public class HackPane extends VBox implements Updatable {
 		this.setPadding(new Insets(20));
 		this.setSpacing(30);
 		this.setAlignment(Pos.CENTER);
-		Text gameTitle = new PrimaryText("HACKER RUSH", 70, true, ColorConstants.PRIMARY_COLOR);
+		gameTitle = new PrimaryText("HACKER RUSH", 70, true, ColorConstants.PRIMARY_COLOR);
 
 		timeLeft = new PrimaryText("Time: ", 22, true, Color.WHITE);
 
@@ -78,8 +79,7 @@ public class HackPane extends VBox implements Updatable {
 				if (MissionController.getCurrentMission() != null) {
 					MissionController.dismissMission();
 					SoundManager.playRejectMissionSound();
-				}
-				else {					
+				} else {
 					SoundManager.playErrorSound();
 				}
 
@@ -129,4 +129,9 @@ public class HackPane extends VBox implements Updatable {
 		thread.start();
 
 	}
+
+	public Text getGameTitle() {
+		return gameTitle;
+	}
+
 }
