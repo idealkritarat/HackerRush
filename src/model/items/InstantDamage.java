@@ -2,6 +2,7 @@ package model.items;
 
 import controller.GameController;
 import controller.MissionController;
+import io.SoundManager;
 import model.Item;
 
 public class InstantDamage extends Item {
@@ -17,6 +18,9 @@ public class InstantDamage extends Item {
 		if (GameController.getPlayer().getMoney() >= getPrice() && MissionController.getCurrentMission() != null) {
 			GameController.getPlayer().purchase(getPrice());
 			use();
+			SoundManager.playPurchaseSound();
+		} else {
+			SoundManager.playErrorSound();
 		}
 
 	}

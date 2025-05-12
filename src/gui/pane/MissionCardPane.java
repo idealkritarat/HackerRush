@@ -5,6 +5,7 @@ import controller.GameController;
 import controller.MissionController;
 import gui.base.FormButton;
 import gui.base.PrimaryText;
+import io.SoundManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.Background;
@@ -72,12 +73,17 @@ public class MissionCardPane extends VBox {
 
 	
 	private void handleReject() {
+		SoundManager.playRejectMissionSound();
 		MissionController.rejectMission(mission);
 		GameController.getGamePane().getMissionPane().getChildren().remove(this);
 	}
 	
 	private void handleAccept() {
-		if(MissionController.getCurrentMission() != null) return;
+		if(MissionController.getCurrentMission() != null) {
+			SoundManager.playErrorSound();
+			return;
+		}
+		SoundManager.playAcceptMissionSound();
 		MissionController.acceptMission(mission);
 		GameController.getGamePane().getMissionPane().getChildren().remove(this);
 	}

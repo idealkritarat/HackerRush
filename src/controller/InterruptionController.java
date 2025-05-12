@@ -2,6 +2,7 @@ package controller;
 
 import gui.pane.InterruptionCardPane;
 import gui.pane.InterruptionPane;
+import io.SoundManager;
 import model.Interruption;
 
 public class InterruptionController {
@@ -35,10 +36,12 @@ public class InterruptionController {
 	}
 	
 	public static void killCurrentInterruption() {
+		SoundManager.stopInterruptionSound();
 		InterruptionController.setCurrentInterruption(null);
 	}
 	
 	public static void addInterruption(Interruption interruption) {
+		SoundManager.playInterruptionSound();
 		setCurrentInterruption(interruption);
 		interruptionPane.getChildren().add(new InterruptionCardPane(interruption));
 	}

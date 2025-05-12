@@ -21,7 +21,6 @@ public class InterruptedMission extends Mission {
 		Thread thread = new Thread(() -> {
 			nextInterruptionTime = interruptionTime;
 			while (!GameController.isGameEnded() && !isMissionEnded) {
-//				System.out.println(nextInterruptionTime);
 				if (GameController.isPaused() || InterruptionController.getCurrentInterruption() != null)
 					continue;
 				try {

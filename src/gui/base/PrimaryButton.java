@@ -1,16 +1,25 @@
 package gui.base;
 
+import java.net.URL;
+
 import Utils.ColorConstants;
 import Utils.Effects;
+import io.SoundManager;
 import javafx.animation.ScaleTransition;
 import javafx.scene.control.Button;
-import javafx.scene.layout.*;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.Border;
+import javafx.scene.layout.BorderStroke;
+import javafx.scene.layout.BorderStrokeStyle;
+import javafx.scene.layout.BorderWidths;
+import javafx.scene.layout.CornerRadii;
+import javafx.scene.media.AudioClip;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.util.Duration;
 
 public abstract class PrimaryButton extends Button {
-
 	private final ScaleTransition HOVER_IN_TRANSITION;
 	private final ScaleTransition HOVER_OUT_TRANSITION;
 
@@ -26,14 +35,16 @@ public abstract class PrimaryButton extends Button {
 		HOVER_IN_TRANSITION = createScaleTransition(1.0, 1.1, Duration.millis(200));
 		HOVER_OUT_TRANSITION = createScaleTransition(1.1, 1.0, Duration.millis(300));
 
-		this.setOnMouseClicked(_ -> handleMouseClicked());
-		this.setOnMouseEntered(_ -> handleMouseEntered());
-		this.setOnMouseExited(_ -> handleMouseExited());
+		this.setOnMouseClicked(e -> handleMouseClicked());
+		this.setOnMouseEntered(e -> handleMouseEntered());
+		this.setOnMouseExited(e -> handleMouseExited());
+
 	}
 
 	public abstract void handleMouseClicked();
 
 	private void handleMouseEntered() {
+		SoundManager.playButtonHoverSound();
 		HOVER_OUT_TRANSITION.stop();
 		HOVER_IN_TRANSITION.play();
 	}

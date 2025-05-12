@@ -2,6 +2,7 @@ package controller;
 
 import gui.pane.GamePane;
 import gui.pane.MenuPane;
+import io.SoundManager;
 import javafx.scene.Scene;
 import javafx.scene.layout.VBox;
 import model.Player;
@@ -24,6 +25,10 @@ public class GameController {
 		menuPane = new MenuPane(root);
 
 		root.getChildren().add(menuPane);
+		
+		SoundManager.playBackgroundMusic();
+		SoundManager.setGlobalVolume(0.5);
+		
 	}
 
 	public static void newGame() {

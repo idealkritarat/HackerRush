@@ -21,6 +21,7 @@ import javafx.scene.text.Text;
 import model.Interruption;
 import gui.base.PrimaryText;
 import gui.base.Updatable;
+import io.SoundManager;
 
 public class InterruptionCardPane extends VBox implements Updatable{
 	
@@ -45,6 +46,8 @@ public class InterruptionCardPane extends VBox implements Updatable{
 		textField.setOnAction(e -> {
 			if (interruption.getKeyWord().equals(textField.getText())) {
 				InterruptionController.killCurrentInterruption();
+			} else {
+				SoundManager.playErrorSound();
 			}
 		});
 

@@ -13,9 +13,11 @@ public class SimpleMission extends Mission{
 	@Override
 	public void start() {
 		Thread thread = new Thread(() -> {
-			while (!GameController.isGameEnded()) {
+			while (!GameController.isGameEnded() && !isMissionEnded) {
 				try {
-						MissionController.getCurrentMission().setHealth(MissionController.getCurrentMission().getHealth() + MissionController.getCurrentMission().getMaxHealth() * 0.01);
+						if(MissionController.getCurrentMission() != null) {							
+							MissionController.getCurrentMission().setHealth(MissionController.getCurrentMission().getHealth() + MissionController.getCurrentMission().getMaxHealth() * 0.01);
+						}
 					Thread.sleep(200);
 				} catch (InterruptedException e) {
 					e.printStackTrace();

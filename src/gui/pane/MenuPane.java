@@ -6,6 +6,7 @@ import controller.GameController;
 import gui.base.FormButton;
 import gui.base.PrimaryButton;
 import gui.base.PrimaryText;
+import io.SoundManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.Background;
@@ -30,6 +31,7 @@ public class MenuPane extends VBox {
 
 			@Override
 			public void handleMouseClicked() {
+				SoundManager.playClickSound();
 				GameController.play();
 			}
 
@@ -41,7 +43,7 @@ public class MenuPane extends VBox {
 
 			@Override
 			public void handleMouseClicked() {
-				
+				SoundManager.playClickSound();
 			}
 
 		};
@@ -51,6 +53,7 @@ public class MenuPane extends VBox {
 
 			@Override
 			public void handleMouseClicked() {
+				SoundManager.playClickSound();
 				Main.closeWindow();
 				GameController.pause();
 			}

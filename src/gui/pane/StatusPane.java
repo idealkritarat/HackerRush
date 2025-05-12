@@ -33,7 +33,6 @@ public class StatusPane extends HBox implements Updatable {
 
 			@Override
 			public void handleMouseClicked() {
-				// TODO Auto-generated method stub
 				
 			}
 			

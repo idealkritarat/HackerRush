@@ -3,10 +3,12 @@ package gui.pane;
 import Utils.ColorConstants;
 import controller.GameController;
 import controller.MissionController;
+import gui.base.FormButton;
 import gui.base.PercentageBar;
 import gui.base.PrimaryButton;
 import gui.base.PrimaryText;
 import gui.base.Updatable;
+import io.SoundManager;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -42,13 +44,13 @@ public class HackPane extends VBox implements Updatable {
 		this.setAlignment(Pos.CENTER);
 		Text gameTitle = new PrimaryText("HACKER RUSH", 70, true, ColorConstants.PRIMARY_COLOR);
 
-		timeLeft = new PrimaryText("Time: ", 22, true, Color.DARKRED);
+		timeLeft = new PrimaryText("Time: ", 22, true, Color.WHITE);
 
 		healthAmount = new PrimaryText("HEALTH: 0/100", 22, true, Color.DARKRED);
 
 		healthBar = new PercentageBar(Color.DARKRED);
 
-		PrimaryButton hackButton = new PrimaryButton("ATTACK", 35, true) {
+		FormButton hackButton = new FormButton("ATTACK", 35, true, ColorConstants.PRIMARY_COLOR) {
 
 			@Override
 			public void handleMouseClicked() {
@@ -56,20 +58,12 @@ public class HackPane extends VBox implements Updatable {
 			}
 		};
 		hackButton.setPadding(new Insets(20, 40, 20, 40));
-		hackButton.setBorder(new Border(new BorderStroke(ColorConstants.PRIMARY_COLOR, BorderStrokeStyle.SOLID,
-				new CornerRadii(10), BorderWidths.DEFAULT)));
-
-		hackButton.setOnMouseEntered(e -> {
-			GameController.getScene().setCursor(Cursor.HAND);
-		});
-
-		hackButton.setOnMouseExited(e -> {
-			GameController.getScene().setCursor(Cursor.DEFAULT);
-		});
 
 		hackButton.setOnMousePressed(e -> {
-			hackButton.setScaleX(1.1);
-			hackButton.setScaleY(1.1);
+			if (MissionController.getCurrentMission() != null) {
+				hackButton.setScaleX(1.05);
+				hackButton.setScaleY(1.05);
+			}
 		});
 
 		hackButton.setOnMouseReleased(e -> {
@@ -77,27 +71,21 @@ public class HackPane extends VBox implements Updatable {
 			hackButton.setScaleY(1);
 		});
 
-		PrimaryButton dismissButton = new PrimaryButton("DISMISS", 20, true) {
+		FormButton dismissButton = new FormButton("DISMISS", 20, true, ColorConstants.SECONDARY_COLOR) {
 
 			@Override
 			public void handleMouseClicked() {
-				if (MissionController.getCurrentMission() != null)
+				if (MissionController.getCurrentMission() != null) {
 					MissionController.dismissMission();
+					SoundManager.playRejectMissionSound();
+				}
+				else {					
+					SoundManager.playErrorSound();
+				}
 
 			}
 		};
-		dismissButton.setTextFill(Color.RED);
 		dismissButton.setPadding(new Insets(20, 40, 20, 40));
-		dismissButton.setBorder(new Border(
-				new BorderStroke(Color.RED, BorderStrokeStyle.SOLID, new CornerRadii(10), BorderWidths.DEFAULT)));
-
-		dismissButton.setOnMouseEntered(e -> {
-			GameController.getScene().setCursor(Cursor.HAND);
-		});
-
-		dismissButton.setOnMouseExited(e -> {
-			GameController.getScene().setCursor(Cursor.DEFAULT);
-		});
 
 		this.getChildren().addAll(gameTitle, timeLeft, healthAmount, healthBar, hackButton, dismissButton);
 
@@ -120,8 +108,8 @@ public class HackPane extends VBox implements Updatable {
 								timeLeft.setText("");
 							}
 							healthAmount.setText("HEALTH: "
-									+ Integer.toString((int) MissionController.getCurrentMission().getHealth()) + "/"
-									+ Integer.toString((int) MissionController.getCurrentMission().getMaxHealth()));
+									+ String.format("%.2f", MissionController.getCurrentMission().getHealth()) + "/"
+									+ String.format("%.2f", MissionController.getCurrentMission().getMaxHealth()));
 							healthBar.getFillBar().setPrefWidth(
 									healthBar.getWidth() * MissionController.getCurrentMission().getHealthPercentage());
 						} else {

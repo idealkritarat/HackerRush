@@ -1,6 +1,7 @@
 package model;
 
 import controller.GameController;
+import io.SoundManager;
 
 public abstract class Upgrade extends Item{
 	
@@ -27,6 +28,9 @@ public abstract class Upgrade extends Item{
 			GameController.getPlayer().purchase(getPrice());
 			level++;
 			use();
+			SoundManager.playPurchaseSound();
+		} else {
+			SoundManager.playErrorSound();
 		}
 	}
 	

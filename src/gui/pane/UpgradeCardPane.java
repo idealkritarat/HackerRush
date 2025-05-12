@@ -70,7 +70,6 @@ public class UpgradeCardPane extends VBox implements Updatable {
 
 	@Override
 	public void update() {
-		// TODO Auto-generated method stub
 		Thread thread = new Thread(() -> {
 			while (!GameController.isGameEnded()) {
 				if (GameController.isPaused())
