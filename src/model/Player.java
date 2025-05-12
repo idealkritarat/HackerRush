@@ -1,0 +1,97 @@
+package model;
+
+import controller.ShopController;
+
+public class Player {
+	private double money;
+	private double damage;
+	private int experience;
+	private int maxExperience;
+	private int level;
+
+	public Player() {
+		reset();
+	}
+
+	// Reset
+	public void reset() {
+		this.money = 0;
+		this.damage = 10;
+		this.experience = 0;
+		this.maxExperience = 100;
+		this.level = 1;
+	}
+
+	// Money
+	public void addMoney(double x) {
+		setMoney(money + x * ShopController.getIncomeMultiplier());
+	}
+
+	public double getMoney() {
+		return money;
+	}
+
+	public void setMoney(double money) {
+		this.money = money;
+	}
+	
+	public void purchase(double price) {
+		this.money -= price;
+	}
+
+	// Damage
+	public double getDamage() {
+		return damage;
+	}
+
+	public void setDamage(double damage) {
+		this.damage = damage;
+	}
+
+	// Experience
+	public void addExperience(int x) {
+		if (x < 0)
+			return;
+		setExperience(getExperience() + x);
+		levelUp();
+
+	}
+
+	public int getExperience() {
+		return experience;
+	}
+
+	public void setExperience(int experience) {
+		this.experience = experience;
+	}
+
+	public int getMaxExperience() {
+		return maxExperience;
+	}
+
+	public void setMaxExperience(int maxExperience) {
+		this.maxExperience = maxExperience;
+	}
+
+	public double getExperiencePercentage() {
+		return (double) getExperience() / (double) getMaxExperience();
+	}
+
+	// Level
+	public int getLevel() {
+		return level;
+	}
+
+	public void setLevel(int level) {
+		this.level = level;
+	}
+
+	private void levelUp() {
+		while (getExperience() >= getMaxExperience()) {
+			this.setExperience(getExperience() - getMaxExperience());
+			this.setMaxExperience((int) (getMaxExperience() * 1.5));
+			this.setLevel(this.getLevel() + 1);
+			this.setDamage(this.getDamage() * 1.2);
+		}
+	}
+}

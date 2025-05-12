@@ -1,0 +1,43 @@
+package model.items;
+
+import controller.GameController;
+import controller.MissionController;
+import model.Item;
+
+public class InstantDamage extends Item {
+
+	private static final double INSTANT_DAMAGE_PERCENTAGE = 0.3;
+	
+	public InstantDamage(String name) {
+		super(name);
+	}
+
+	@Override
+	public void purchase() {
+		if (GameController.getPlayer().getMoney() >= getPrice() && MissionController.getCurrentMission() != null) {
+			GameController.getPlayer().purchase(getPrice());
+			use();
+		}
+
+	}
+
+	@Override
+	public double getPrice() {
+		return 100 * Math.pow(1.5, GameController.getPlayer().getLevel());
+	}
+
+	@Override
+	public void use() {
+		MissionController.getCurrentMission().setHealth(MissionController.getCurrentMission().getHealth() - MissionController.getCurrentMission().getMaxHealth() * INSTANT_DAMAGE_PERCENTAGE);
+	}
+
+	@Override
+	public String getName() {
+		if (MissionController.getCurrentMission() == null) {
+			return name;
+		} else {
+			return name + " (" + String.format("%.2f" ,MissionController.getCurrentMission().getMaxHealth() * INSTANT_DAMAGE_PERCENTAGE) + " dmg.)";
+		}
+	}
+
+}

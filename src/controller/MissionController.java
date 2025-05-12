@@ -1,0 +1,97 @@
+package controller;
+
+import java.util.ArrayList;
+
+import gui.pane.MissionPane;
+import javafx.application.Platform;
+import model.Mission;
+import service.MissionService;
+
+public class MissionController {
+
+	public static MissionPane missionPane;
+	private static Mission currentMission;
+	private static ArrayList<Mission> awaitingMissions;
+	private static final int MISSION_TIME = 4;
+	private static final int AWAITING_MISSION_COUNT_LIMIT = 3;
+	private static double nextMissionTime;
+
+	public static void setup(MissionPane missionPane) {
+		MissionController.missionPane = missionPane;
+		currentMission = null;
+		awaitingMissions = new ArrayList<Mission>();
+		update();
+	}
+
+	// Hacking
+	public static void hack() {
+		if (currentMission != null) {
+//			System.out.println(GameController.getPlayer().getDamage());
+			currentMission.hack(GameController.getPlayer().getDamage());
+		}
+	}
+
+	// Mission
+
+	public static void dismissMission() {
+		currentMission.end();
+		currentMission = null;
+	}
+
+	public static void killMission() {
+		GameController.getPlayer().addMoney(currentMission.getMoneyReward());
+		GameController.getPlayer().addExperience(currentMission.getExperienceReward());
+		currentMission.end();
+		currentMission = null;
+	}
+
+	public static void acceptMission(Mission mission) {
+		currentMission = mission;
+		awaitingMissions.remove(mission);
+		mission.start();
+	}
+
+	public static void rejectMission(Mission mission) {
+		awaitingMissions.remove(mission);
+	}
+
+	public static Mission getCurrentMission() {
+		return currentMission;
+	}
+
+	public static void update() {
+		Thread thread = new Thread(() -> {
+			nextMissionTime = MISSION_TIME;
+			while (!GameController.isGameEnded()) {
+				if (GameController.isPaused())
+					continue;
+				try {
+					Platform.runLater(() -> {
+						missionPane.getMissionTimeText()
+								.setText("NEXT MISSION IN: " + String.format("%.2f", nextMissionTime));
+					});
+					if (awaitingMissions.size() < AWAITING_MISSION_COUNT_LIMIT && nextMissionTime <= 0) {
+						Mission mission = MissionService.generateNewMission();
+						Platform.runLater(() -> {
+							missionPane.addMission(mission);
+						});
+						nextMissionTime = MISSION_TIME;
+						awaitingMissions.add(mission);
+					} else {
+						nextMissionTime -= 0.05;
+						
+					}
+					if (nextMissionTime < 0)
+						nextMissionTime = 0;
+					Thread.sleep(50);
+				} catch (InterruptedException e) {
+					e.printStackTrace();
+				}
+			}
+		});
+
+		thread.setDaemon(true);
+		thread.start();
+	}
+
+}
