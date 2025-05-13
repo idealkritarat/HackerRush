@@ -4,7 +4,6 @@ import Utils.ColorConstants;
 import controller.GameController;
 import gui.base.FormButton;
 import gui.base.PrimaryText;
-import gui.base.Updatable;
 import io.SoundManager;
 import javafx.application.Platform;
 import javafx.geometry.Insets;

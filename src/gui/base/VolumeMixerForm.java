@@ -17,7 +17,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.text.Text;
 
 public abstract class VolumeMixerForm extends HBox {
-	Slider VolumeSlider;
+	private Slider VolumeSlider;
 
 	public VolumeMixerForm(String text) {
 		Region spacer = new Region();

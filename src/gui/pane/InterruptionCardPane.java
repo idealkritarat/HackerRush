@@ -19,7 +19,6 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import model.Interruption;
 import gui.base.PrimaryText;
-import gui.base.Updatable;
 import io.SoundManager;
 
 public class InterruptionCardPane extends VBox implements Updatable {

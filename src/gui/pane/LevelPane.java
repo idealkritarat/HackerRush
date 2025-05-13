@@ -5,7 +5,6 @@ import Utils.Effects;
 import controller.GameController;
 import gui.base.PercentageBar;
 import gui.base.PrimaryText;
-import gui.base.Updatable;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
