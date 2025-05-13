@@ -18,7 +18,7 @@ import model.Mission;
 
 public class MissionCardPane extends VBox {
 
-	Mission mission;
+	private Mission mission;
 
 	public MissionCardPane(Mission mission) {
 		this.mission = mission;

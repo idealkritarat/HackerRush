@@ -18,8 +18,8 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 public class StatusPane extends HBox implements Updatable {
-	PrimaryText damage;
-	PrimaryText balance;
+	private PrimaryText damage;
+	private PrimaryText balance;
 
 	public StatusPane() {
 		this.setBackground(new Background(new BackgroundFill(ColorConstants.MENU_BACKGROUND_COLOR, null, null)));
