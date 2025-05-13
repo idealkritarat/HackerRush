@@ -27,14 +27,14 @@ public class InstantDamage extends Item {
 	}
 
 	@Override
-	public double getPrice() {
-		return 100 * Math.pow(PRICE_FACTOR, GameController.getPlayer().getLevel());
-	}
-
-	@Override
 	public void use() {
 		MissionController.getCurrentMission().setHealth(MissionController.getCurrentMission().getHealth()
 				- MissionController.getCurrentMission().getMaxHealth() * INSTANT_DAMAGE_PERCENTAGE);
+	}
+
+	@Override
+	public double getPrice() {
+		return 100 * Math.pow(PRICE_FACTOR, GameController.getPlayer().getLevel());
 	}
 
 	@Override

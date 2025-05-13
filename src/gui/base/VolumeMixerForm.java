@@ -43,10 +43,10 @@ public abstract class VolumeMixerForm extends HBox {
 	}
 
 	public abstract void handleSetVolume();
+	public abstract void setMixer();
 
 	public Slider getSlider() {
 		return VolumeSlider;
 	}
 
-	public abstract void setMixer();
 }

@@ -27,13 +27,13 @@ public class TimeExtend extends Item {
 		}
 	}
 
+	public void use() {
+		((TimeLimitedMission) MissionController.getCurrentMission()).extendTime(0.5);
+	}
+
 	@Override
 	public double getPrice() {
 		return 100 * Math.pow(PRICE_FACTOR, GameController.getPlayer().getLevel());
-	}
-
-	public void use() {
-		((TimeLimitedMission) MissionController.getCurrentMission()).extendTime(0.5);
 	}
 
 	@Override

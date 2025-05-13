@@ -37,12 +37,12 @@ public class TimeLimitedMission extends Mission {
 		thread.start();
 	}
 
-	public double getTimeLeft() {
-		return timeLeft;
-	}
-
 	public void extendTime(double percentage) {
 		timeLeft += percentage * timeLimit;
+	}
+
+	public double getTimeLeft() {
+		return timeLeft;
 	}
 
 	public double getTimeLimit() {

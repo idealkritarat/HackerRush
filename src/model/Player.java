@@ -27,6 +27,25 @@ public class Player {
 		this.level = 1;
 	}
 
+	// Experience
+	public void addExperience(int x) {
+		if (x < 0)
+			return;
+		setExperience(getExperience() + x);
+		levelUp();
+		Effects.shakeAndFlashPercentageBar(GameController.getGamePane().getLevelPane().getExperienceBar());
+	}
+
+	private void levelUp() {
+		while (getExperience() >= getMaxExperience()) {
+			this.setExperience(getExperience() - getMaxExperience());
+			this.setMaxExperience((int) (getMaxExperience() * MAX_EXPERIENCE_FACTOR));
+			this.setLevel(this.getLevel() + 1);
+			this.setDamage(this.getDamage() * DAMAGE_FACTOR);
+			GameController.getGamePane().getLevelPane().playLevelUpAnimation();
+		}
+	}
+
 	// Money
 	public void addMoney(double x) {
 		setMoney(money + x * ShopController.getIncomeMultiplier());
@@ -51,15 +70,6 @@ public class Player {
 
 	public void setDamage(double damage) {
 		this.damage = damage;
-	}
-
-	// Experience
-	public void addExperience(int x) {
-		if (x < 0)
-			return;
-		setExperience(getExperience() + x);
-		levelUp();
-		Effects.shakeAndFlashPercentageBar(GameController.getGamePane().getLevelPane().getExperienceBar());
 	}
 
 	public int getExperience() {
@@ -89,15 +99,5 @@ public class Player {
 
 	public void setLevel(int level) {
 		this.level = level;
-	}
-
-	private void levelUp() {
-		while (getExperience() >= getMaxExperience()) {
-			this.setExperience(getExperience() - getMaxExperience());
-			this.setMaxExperience((int) (getMaxExperience() * MAX_EXPERIENCE_FACTOR));
-			this.setLevel(this.getLevel() + 1);
-			this.setDamage(this.getDamage() * DAMAGE_FACTOR);
-			GameController.getGamePane().getLevelPane().playLevelUpAnimation();
-		}
 	}
 }

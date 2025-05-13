@@ -56,10 +56,6 @@ public class InterruptionCardPane extends VBox implements Updatable {
 		update();
 	}
 
-	public Interruption getInterruption() {
-		return interruption;
-	}
-
 	@Override
 	public void update() {
 		Thread thread = new Thread(() -> {
@@ -82,6 +78,10 @@ public class InterruptionCardPane extends VBox implements Updatable {
 
 		thread.setDaemon(true);
 		thread.start();
+	}
+	
+	public Interruption getInterruption() {
+		return interruption;
 	}
 
 }

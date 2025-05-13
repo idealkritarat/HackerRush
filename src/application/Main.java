@@ -18,6 +18,7 @@ public class Main extends Application {
 		primaryStage.setTitle("HACKER RUSH");
 		primaryStage.setMinHeight(900);
 		primaryStage.setMinWidth(1680);
+		primaryStage.setResizable(false);
 		primaryStage.show();
 		primaryStage.setOnCloseRequest(new EventHandler<WindowEvent>() {
 			@Override

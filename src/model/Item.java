@@ -12,10 +12,10 @@ public abstract class Item implements Purchasable {
 		this.name = name;
 	}
 
-	public abstract String getName();
-
-	public abstract double getPrice();
-
 	public abstract void use();
+
+	public abstract String getName();
+	
+	public abstract double getPrice();
 
 }

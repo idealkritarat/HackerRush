@@ -27,12 +27,12 @@ public class MissionPane extends VBox {
 		this.getChildren().addAll(missionTitle, missionTimeText);
 	}
 
-	public Text getMissionTimeText() {
-		return missionTimeText;
-	}
-
 	public void addMission(Mission mission) {
 		this.getChildren().add(new MissionCardPane(mission));
+	}
+	
+	public Text getMissionTimeText() {
+		return missionTimeText;
 	}
 
 }

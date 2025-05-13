@@ -13,6 +13,11 @@ public class IncomeUpgrade extends Upgrade {
 	}
 
 	@Override
+	public void use() {
+		ShopController.setIncomeMultiplier(getMultiplier());
+	}
+
+	@Override
 	public double getPrice() {
 		return 100 * Math.pow(PRICE_FACTOR, level);
 	}
@@ -25,11 +30,6 @@ public class IncomeUpgrade extends Upgrade {
 	@Override
 	public double getNextLevelMultiplier() {
 		return Math.pow(MULTIPLIER_FACTOR, level + 1);
-	}
-
-	@Override
-	public void use() {
-		ShopController.setIncomeMultiplier(getMultiplier());
 	}
 
 }

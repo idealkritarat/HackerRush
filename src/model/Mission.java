@@ -31,6 +31,12 @@ public abstract class Mission {
 	public void hack(double damage) {
 		this.setHealth(health - damage * ShopController.getDamageMultiplier());
 	}
+	
+	// Ending
+	public void end() {
+		InterruptionController.killCurrentInterruption();
+		this.isMissionEnded = true;
+	}
 
 	// Health
 	public double getMaxHealth() {
@@ -53,11 +59,6 @@ public abstract class Mission {
 			this.health = maxHealth;
 		else
 			this.health = health;
-	}
-
-	public void end() {
-		InterruptionController.killCurrentInterruption();
-		this.isMissionEnded = true;
 	}
 
 	// Rewards

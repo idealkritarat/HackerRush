@@ -33,10 +33,6 @@ public class HackPane extends VBox implements Updatable {
 	private PercentageBar healthBar;
 
 	public HackPane() {
-		Glow glow = new Glow();
-		glow.setLevel(1);
-
-//		this.setBackground(new Background(new BackgroundFill(ColorConstants.PANEL_BACKGROUND_COLOR.deriveColor(0, 1, 1, 0.0), null, null)));
 		this.setPadding(new Insets(20));
 		this.setSpacing(30);
 		this.setAlignment(Pos.CENTER);

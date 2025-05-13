@@ -31,8 +31,6 @@ public class MissionController {
 			currentMission.hack(GameController.getPlayer().getDamage());
 			Effects.shakeAndFlashPercentageBar(GameController.getGamePane().getHackPane().getHealthBar());
 			SoundManager.playAttackSound();
-		} else {
-//			SoundManager.playErrorSound();
 		}
 	}
 
