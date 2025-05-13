@@ -38,14 +38,14 @@ public abstract class FormButton extends Button {
 
 	public abstract void handleMouseClicked();
 
-	private void handleMouseEntered() {
+	public void handleMouseEntered() {
 		SoundManager.playButtonHoverSound();
 		this.setBackground(new Background(new BackgroundFill(color, new CornerRadii(5), null)));
 		this.setTextFill(ColorConstants.BACKGROUND_COLOR);
 		GameController.getScene().setCursor(Cursor.HAND);
 	}
 
-	private void handleMouseExited() {
+	public void handleMouseExited() {
 		this.setBackground(
 				new Background(new BackgroundFill(ColorConstants.MENU_BACKGROUND_COLOR, new CornerRadii(5), null)));
 		this.setTextFill(color);

@@ -1,13 +1,16 @@
 package controller;
 
+import Utils.ColorConstants;
 import gui.pane.GamePane;
 import gui.pane.InGameSettingsPane;
 import gui.pane.MenuPane;
 import gui.pane.SettingsPane;
 import io.SoundManager;
+import javafx.scene.ImageCursor;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
@@ -31,17 +34,30 @@ public class GameController {
 		scene = new Scene(root, 1680 , 900);
 		isGameEnded = true;
 		paused = false;
-		Image backgroundImage = new Image("/images/background.gif");
-		BackgroundSize backgroundSize = new BackgroundSize(
-                BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, true, false);
-        BackgroundImage bgImage = new BackgroundImage(
-                backgroundImage,
-                BackgroundRepeat.REPEAT,
-                BackgroundRepeat.REPEAT,
-                BackgroundPosition.CENTER,
-                backgroundSize);
-        Background background = new Background(bgImage);
+		
+		// Background
+		Background background;
+		try {
+		    Image backgroundImage = new Image("/images/background.gif");
 
+		    if (backgroundImage.isError()) {
+		        throw new Exception("Image failed to load.");
+		    }
+
+		    BackgroundSize backgroundSize = new BackgroundSize(
+		            BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, true, false);
+		    BackgroundImage bgImage = new BackgroundImage(
+		            backgroundImage,
+		            BackgroundRepeat.REPEAT,
+		            BackgroundRepeat.REPEAT,
+		            BackgroundPosition.CENTER,
+		            backgroundSize);
+
+		    background = new Background(bgImage);
+
+		} catch (Exception e) {
+		    background = new Background(new BackgroundFill(ColorConstants.BACKGROUND_COLOR, null, null));
+		}
         root.setBackground(background);
 
 		menuPane = new MenuPane(root);

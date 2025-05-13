@@ -11,7 +11,11 @@ import io.SoundManager;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Cursor;
 import javafx.scene.effect.Glow;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
@@ -46,9 +50,27 @@ public class HackPane extends VBox implements Updatable {
 			public void handleMouseClicked() {
 				MissionController.hack();
 			}
+
+			@Override
+			public void handleMouseEntered() {
+				SoundManager.playButtonHoverSound();
+				this.setBackground(
+						new Background(new BackgroundFill(ColorConstants.PRIMARY_COLOR, new CornerRadii(5), null)));
+				this.setTextFill(ColorConstants.BACKGROUND_COLOR);
+				GameController.getScene().setCursor(Cursor.HAND);
+			}
+
+			@Override
+			public void handleMouseExited() {
+				this.setBackground(new Background(new BackgroundFill(
+						ColorConstants.BACKGROUND_COLOR.deriveColor(0, 1, 1, 0.2), new CornerRadii(5), null)));
+				this.setTextFill(ColorConstants.PRIMARY_COLOR);
+				GameController.getScene().setCursor(Cursor.DEFAULT);
+			}
 		};
 		hackButton.setPadding(new Insets(20, 40, 20, 40));
-
+		hackButton.setBackground(new Background(
+				new BackgroundFill(ColorConstants.BACKGROUND_COLOR.deriveColor(0, 1, 1, 0.2), null, null)));
 		hackButton.setOnMousePressed(e -> {
 			if (MissionController.getCurrentMission() != null) {
 				hackButton.setScaleX(1.05);
@@ -73,7 +95,27 @@ public class HackPane extends VBox implements Updatable {
 				}
 
 			}
+
+			@Override
+			public void handleMouseEntered() {
+				SoundManager.playButtonHoverSound();
+				this.setBackground(
+						new Background(new BackgroundFill(ColorConstants.SECONDARY_COLOR, new CornerRadii(5), null)));
+				this.setTextFill(ColorConstants.BACKGROUND_COLOR);
+				GameController.getScene().setCursor(Cursor.HAND);
+			}
+
+			@Override
+			public void handleMouseExited() {
+				this.setBackground(new Background(new BackgroundFill(
+						ColorConstants.BACKGROUND_COLOR.deriveColor(0, 1, 1, 0.2), new CornerRadii(5), null)));
+				this.setTextFill(ColorConstants.SECONDARY_COLOR);
+				GameController.getScene().setCursor(Cursor.DEFAULT);
+			}
+
 		};
+		dismissButton.setBackground(new Background(
+				new BackgroundFill(ColorConstants.BACKGROUND_COLOR.deriveColor(0, 1, 1, 0.2), null, null)));
 		dismissButton.setPadding(new Insets(20, 40, 20, 40));
 
 		this.getChildren().addAll(gameTitle, timeLeft, healthAmount, healthBar, hackButton, dismissButton);

@@ -1,5 +1,6 @@
 package gui.pane;
 
+
 import Utils.ColorConstants;
 import controller.GameController;
 import gui.base.FormButton;
@@ -9,6 +10,8 @@ import io.SoundManager;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.HBox;
@@ -29,7 +32,8 @@ public class StatusPane extends HBox implements Updatable {
 		this.setSpacing(10);
 
 		HBox leftNavigation = new HBox();
-		FormButton settingText = new FormButton("SETTINGS", 15, true, ColorConstants.PRIMARY_COLOR) {
+		
+		FormButton settingsButton = new FormButton("", 15, true, ColorConstants.PRIMARY_COLOR) {
 
 			@Override
 			public void handleMouseClicked() {
@@ -39,7 +43,17 @@ public class StatusPane extends HBox implements Updatable {
 			}
 
 		};
-		leftNavigation.getChildren().add(settingText);
+		settingsButton.setPadding(new Insets(5));
+		try {
+			Image settingsImage = new Image("/images/settings.png");
+			ImageView settingsView = new ImageView(settingsImage);
+			settingsView.setFitWidth(24);
+			settingsView.setFitHeight(24);
+			settingsButton.setGraphic(settingsView);
+		} catch (Exception e) {
+			settingsButton.setText("SETTINGS");
+		}
+		leftNavigation.getChildren().add(settingsButton);
 
 		VBox rightNavigation = new VBox();
 		rightNavigation.setAlignment(Pos.CENTER_RIGHT);

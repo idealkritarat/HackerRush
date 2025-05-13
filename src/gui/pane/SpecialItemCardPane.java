@@ -10,11 +10,6 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.Border;
-import javafx.scene.layout.BorderStroke;
-import javafx.scene.layout.BorderStrokeStyle;
-import javafx.scene.layout.BorderWidths;
-import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import model.Item;
@@ -30,14 +25,11 @@ public class SpecialItemCardPane extends VBox implements Updatable {
 		this.item = item;
 		this.setAlignment(Pos.CENTER);
 		this.setBackground(new Background(new BackgroundFill(ColorConstants.MENU_BACKGROUND_COLOR, null, null)));
-//		this.setBorder(new Border(new BorderStroke(ColorConstants.PRIMARY_COLOR, BorderStrokeStyle.SOLID,
-//				new CornerRadii(4), BorderWidths.DEFAULT)));
 		this.setPadding(new Insets(10));
 		this.setSpacing(10);
 		this.setPrefWidth(350);
 
 		itemName = new PrimaryText("", 14, true, ColorConstants.PRIMARY_COLOR);
-//		itemName.setWrappingWidth(300);
 
 		priceTag = new PrimaryText(String.format("%.2f", item.getPrice()) + "$", 13, false,
 				ColorConstants.PRIMARY_COLOR);
