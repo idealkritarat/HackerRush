@@ -29,6 +29,7 @@ public class MissionController {
 	public static void hack() {
 		if (currentMission != null) {
 			currentMission.hack(GameController.getPlayer().getDamage());
+			Effects.shakeAndFlashPercentageBar(GameController.getGamePane().getHackPane().getHealthBar());
 			SoundManager.playAttackSound();
 		} else {
 //			SoundManager.playErrorSound();
@@ -38,6 +39,7 @@ public class MissionController {
 	// Mission
 
 	public static void dismissMission() {
+		SoundManager.playErrorSound();
 		currentMission.end();
 		currentMission = null;
 	}

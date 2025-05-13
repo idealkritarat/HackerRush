@@ -16,11 +16,12 @@ import javafx.scene.text.Text;
 
 public class MenuPane extends VBox {
 	public MenuPane(Pane root) {
-		
+
 		this.prefWidthProperty().bind(root.widthProperty().multiply(1));
 		this.prefHeightProperty().bind(root.heightProperty().multiply(1));
-		
-		this.setBackground(new Background(new BackgroundFill(ColorConstants.BACKGROUND_COLOR.deriveColor(0, 1, 1, 0.8), null, null)));
+
+		this.setBackground(new Background(
+				new BackgroundFill(ColorConstants.BACKGROUND_COLOR.deriveColor(0, 1, 1, 0.8), null, null)));
 		this.setPadding(new Insets(10));
 		this.setSpacing(30);
 		this.setAlignment(Pos.CENTER);

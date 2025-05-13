@@ -22,7 +22,7 @@ public class SoundManager {
 	public static void setSoundEffectsVolume(double volume) {
 		soundEffectVolume = Math.min(1.0, Math.max(0.0, volume));
 	}
-	
+
 	public static void setBackgroundMusicVolume(double volume) {
 		backgroundMusicVolume = Math.min(1.0, Math.max(0.0, volume));
 		updateVolume();
@@ -51,7 +51,7 @@ public class SoundManager {
 	public static void playClickSound() {
 		if (CLICK_SOUND != null)
 			CLICK_SOUND.setVolume(soundEffectVolume * masterVolume);
-			CLICK_SOUND.play();
+		CLICK_SOUND.play();
 	}
 
 	// New mission sound
@@ -60,7 +60,7 @@ public class SoundManager {
 	public static void playNewMissionSound() {
 		if (NEW_MISSION_SOUND != null)
 			NEW_MISSION_SOUND.setVolume(soundEffectVolume * masterVolume);
-			NEW_MISSION_SOUND.play();
+		NEW_MISSION_SOUND.play();
 	}
 
 	// Accept mission sound
@@ -69,7 +69,7 @@ public class SoundManager {
 	public static void playAcceptMissionSound() {
 		if (ACCEPT_MISSION_SOUND != null)
 			ACCEPT_MISSION_SOUND.setVolume(soundEffectVolume * masterVolume);
-			ACCEPT_MISSION_SOUND.play();
+		ACCEPT_MISSION_SOUND.play();
 	}
 
 	// Mission success sound
@@ -78,7 +78,7 @@ public class SoundManager {
 	public static void playMissionSuccessSound() {
 		if (MISSION_SUCCESS_SOUND != null)
 			MISSION_SUCCESS_SOUND.setVolume(soundEffectVolume * masterVolume);
-			MISSION_SUCCESS_SOUND.play();
+		MISSION_SUCCESS_SOUND.play();
 	}
 
 	// Error sound
@@ -87,7 +87,7 @@ public class SoundManager {
 	public static void playErrorSound() {
 		if (ERROR_SOUND != null)
 			ERROR_SOUND.setVolume(soundEffectVolume * masterVolume);
-			ERROR_SOUND.play();
+		ERROR_SOUND.play();
 	}
 
 	// Attack sound
@@ -96,7 +96,7 @@ public class SoundManager {
 	public static void playAttackSound() {
 		if (ATTACK_SOUND != null)
 			ATTACK_SOUND.setVolume(soundEffectVolume * masterVolume);
-			ATTACK_SOUND.play();
+		ATTACK_SOUND.play();
 	}
 
 	// Button hover sound
@@ -105,7 +105,7 @@ public class SoundManager {
 	public static void playButtonHoverSound() {
 		if (BUTTON_HOVER_SOUND != null)
 			BUTTON_HOVER_SOUND.setVolume(soundEffectVolume * masterVolume);
-			BUTTON_HOVER_SOUND.play();
+		BUTTON_HOVER_SOUND.play();
 	}
 
 	// Reject mission sound
@@ -114,7 +114,7 @@ public class SoundManager {
 	public static void playRejectMissionSound() {
 		if (REJECT_MISSION_SOUND != null)
 			REJECT_MISSION_SOUND.setVolume(soundEffectVolume * masterVolume);
-			REJECT_MISSION_SOUND.play();
+		REJECT_MISSION_SOUND.play();
 	}
 
 	// Interruption sound
@@ -123,8 +123,8 @@ public class SoundManager {
 	public static void playInterruptionSound() {
 		if (INTERRUPTION_SOUND != null)
 			INTERRUPTION_SOUND.setVolume(soundEffectVolume * masterVolume);
-			INTERRUPTION_SOUND.setCycleCount(AudioClip.INDEFINITE);
-			INTERRUPTION_SOUND.play();
+		INTERRUPTION_SOUND.setCycleCount(AudioClip.INDEFINITE);
+		INTERRUPTION_SOUND.play();
 	}
 
 	public static void stopInterruptionSound() {
@@ -139,7 +139,7 @@ public class SoundManager {
 	public static void playPurchaseSound() {
 		if (PURCHASE_SOUND != null)
 			PURCHASE_SOUND.setVolume(soundEffectVolume * masterVolume);
-			PURCHASE_SOUND.play();
+		PURCHASE_SOUND.play();
 	}
 
 	// Helper method to safely load audio clips
@@ -167,7 +167,5 @@ public class SoundManager {
 	public static double getMasterVolume() {
 		return masterVolume;
 	}
-	
-	
 
 }

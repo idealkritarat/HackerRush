@@ -1,6 +1,5 @@
 package gui.pane;
 
-
 import Utils.ColorConstants;
 import controller.GameController;
 import gui.base.FormButton;
@@ -32,7 +31,7 @@ public class StatusPane extends HBox implements Updatable {
 		this.setSpacing(10);
 
 		HBox leftNavigation = new HBox();
-		
+
 		FormButton settingsButton = new FormButton("", 15, true, ColorConstants.PRIMARY_COLOR) {
 
 			@Override

@@ -7,6 +7,7 @@ import model.Item;
 
 public class InstantDamage extends Item {
 
+	private static final double PRICE_FACTOR = 1.2;
 	private static final double INSTANT_DAMAGE_PERCENTAGE = 0.3;
 
 	public InstantDamage(String name) {
@@ -27,7 +28,7 @@ public class InstantDamage extends Item {
 
 	@Override
 	public double getPrice() {
-		return 100 * Math.pow(1.5, GameController.getPlayer().getLevel());
+		return 100 * Math.pow(PRICE_FACTOR, GameController.getPlayer().getLevel());
 	}
 
 	@Override

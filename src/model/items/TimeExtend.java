@@ -8,6 +8,7 @@ import model.missions.TimeLimitedMission;
 
 public class TimeExtend extends Item {
 
+	private static final double PRICE_FACTOR = 1.5;
 	private static final double TIME_EXTEND_PERCENTAGE = 0.5;
 
 	public TimeExtend(String name) {
@@ -28,7 +29,7 @@ public class TimeExtend extends Item {
 
 	@Override
 	public double getPrice() {
-		return 100 * Math.pow(1.5, GameController.getPlayer().getLevel());
+		return 100 * Math.pow(PRICE_FACTOR, GameController.getPlayer().getLevel());
 	}
 
 	public void use() {

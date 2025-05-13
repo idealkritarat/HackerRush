@@ -15,6 +15,10 @@ import javafx.scene.Cursor;
 import javafx.scene.effect.Glow;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.Border;
+import javafx.scene.layout.BorderStroke;
+import javafx.scene.layout.BorderStrokeStyle;
+import javafx.scene.layout.BorderWidths;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -43,11 +47,16 @@ public class HackPane extends VBox implements Updatable {
 		healthAmount = new PrimaryText("HEALTH: 0/100", 22, true, Color.DARKRED);
 
 		healthBar = new PercentageBar(Color.DARKRED);
+		healthBar.setBorder(new Border(new BorderStroke(Color.DARKRED, BorderStrokeStyle.SOLID,
+				new CornerRadii(Integer.MAX_VALUE), BorderWidths.DEFAULT)));
+		healthBar.getFillBar().setBackground(
+				new Background(new BackgroundFill(Color.DARKRED, new CornerRadii(Integer.MAX_VALUE), null)));
 
 		FormButton hackButton = new FormButton("ATTACK", 35, true, ColorConstants.PRIMARY_COLOR) {
 
 			@Override
 			public void handleMouseClicked() {
+
 				MissionController.hack();
 			}
 
@@ -165,6 +174,10 @@ public class HackPane extends VBox implements Updatable {
 
 	public Text getGameTitle() {
 		return gameTitle;
+	}
+
+	public PercentageBar getHealthBar() {
+		return healthBar;
 	}
 
 }

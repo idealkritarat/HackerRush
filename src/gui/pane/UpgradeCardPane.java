@@ -10,6 +10,11 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.Border;
+import javafx.scene.layout.BorderStroke;
+import javafx.scene.layout.BorderStrokeStyle;
+import javafx.scene.layout.BorderWidths;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -44,6 +49,8 @@ public class UpgradeCardPane extends VBox implements Updatable {
 			}
 		};
 		buyButton.setPadding(new Insets(5, 20, 5, 20));
+		buyButton.setBorder(new Border(new BorderStroke(ColorConstants.PRIMARY_COLOR, BorderStrokeStyle.SOLID,
+				new CornerRadii(2), BorderWidths.DEFAULT)));
 
 		this.getChildren().addAll(upgradeName, priceTag, buyButton);
 		HBox Values = new HBox();
@@ -63,12 +70,12 @@ public class UpgradeCardPane extends VBox implements Updatable {
 		Thread thread = new Thread(() -> {
 			while (!GameController.isGameEnded()) {
 				try {
-					if (!GameController.isPaused()) {						
+					if (!GameController.isPaused()) {
 						Platform.runLater(() -> {
 							priceTag.setText(String.format("%.2f", upgrade.getPrice()) + "$");
 							currentValue.setText("x" + String.format("%.2f", upgrade.getMultiplier()));
 							nextValue.setText(">>>" + String.format("%.2f", upgrade.getNextLevelMultiplier()));
-							
+
 						});
 					}
 					Thread.sleep(20);

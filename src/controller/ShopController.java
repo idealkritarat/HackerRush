@@ -12,13 +12,13 @@ public class ShopController {
 	public static ShopPane shopPane;
 	private static double damageMultiplier;
 	private static double incomeMultiplier;
-	
+
 	public static void setup(ShopPane shopPane) {
 		ShopController.shopPane = shopPane;
 		newGame();
 		update();
 	}
-	
+
 	private static void newGame() {
 		setDamageMultiplier(1);
 		setIncomeMultiplier(1);
@@ -43,10 +43,9 @@ public class ShopController {
 	public static void setIncomeMultiplier(double incomeMultiplier) {
 		ShopController.incomeMultiplier = incomeMultiplier;
 	}
-	
+
 	private static void update() {
-		
-		
+
 	}
-	
+
 }

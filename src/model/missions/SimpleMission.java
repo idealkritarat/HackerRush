@@ -14,7 +14,7 @@ public class SimpleMission extends Mission {
 	public void start() {
 		Thread thread = new Thread(() -> {
 			while (!GameController.isGameEnded() && !isMissionEnded) {
-				
+
 				try {
 					if (!GameController.isPaused() && MissionController.getCurrentMission() != null) {
 						MissionController.getCurrentMission()

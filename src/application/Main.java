@@ -9,7 +9,7 @@ import controller.GameController;
 
 public class Main extends Application {
 	private static Stage primaryStage;
-	
+
 	@Override
 	public void start(Stage primaryStage) {
 		GameController.start();
@@ -26,9 +26,9 @@ public class Main extends Application {
 				System.exit(0);
 			}
 		});
-		
+
 	}
-	
+
 	public static void closeWindow() {
 		primaryStage.close();
 	}

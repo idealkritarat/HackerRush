@@ -17,11 +17,12 @@ import javafx.scene.paint.Color;
 public class PercentageBar extends HBox{
 	
 	private Pane fillBar;
+	private Color color;
 	
 	public PercentageBar(Color color) {
 		Glow glow = new Glow(); 
 		glow.setLevel(1);
-		
+		this.color = color;
 		this.setBackground(new Background(new BackgroundFill(ColorConstants.MENU_BACKGROUND_COLOR,null,null)));
 		this.setBorder(new Border(new BorderStroke(color, BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
 		this.setPrefHeight(30);
@@ -29,10 +30,14 @@ public class PercentageBar extends HBox{
 		this.setEffect(glow);
 		
 		fillBar = new Pane();
-		fillBar.setBackground(new Background(new BackgroundFill(color,null,null)));
+		fillBar.setBackground(new Background(new BackgroundFill(color, null, null)));
 		fillBar.setPrefHeight(10);
 		
 		this.getChildren().add(fillBar);
+	}
+	
+	public Color getColor() {
+		return color;
 	}
 
 	public Pane getFillBar() {

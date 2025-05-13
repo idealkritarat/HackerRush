@@ -1,8 +1,13 @@
 package model;
 
+import Utils.Effects;
+import controller.GameController;
 import controller.ShopController;
 
 public class Player {
+	private final double MAX_EXPERIENCE_FACTOR = 1.5;
+	private final double DAMAGE_FACTOR = 1.2;
+
 	private double money;
 	private double damage;
 	private int experience;
@@ -54,7 +59,7 @@ public class Player {
 			return;
 		setExperience(getExperience() + x);
 		levelUp();
-
+		Effects.shakeAndFlashPercentageBar(GameController.getGamePane().getLevelPane().getExperienceBar());
 	}
 
 	public int getExperience() {
@@ -89,9 +94,10 @@ public class Player {
 	private void levelUp() {
 		while (getExperience() >= getMaxExperience()) {
 			this.setExperience(getExperience() - getMaxExperience());
-			this.setMaxExperience((int) (getMaxExperience() * 1.5));
+			this.setMaxExperience((int) (getMaxExperience() * MAX_EXPERIENCE_FACTOR));
 			this.setLevel(this.getLevel() + 1);
-			this.setDamage(this.getDamage() * 1.2);
+			this.setDamage(this.getDamage() * DAMAGE_FACTOR);
+			GameController.getGamePane().getLevelPane().playLevelUpAnimation();
 		}
 	}
 }

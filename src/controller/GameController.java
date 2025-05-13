@@ -6,7 +6,6 @@ import gui.pane.InGameSettingsPane;
 import gui.pane.MenuPane;
 import gui.pane.SettingsPane;
 import io.SoundManager;
-import javafx.scene.ImageCursor;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Background;
@@ -31,43 +30,39 @@ public class GameController {
 
 	public static void start() {
 		root = new VBox();
-		scene = new Scene(root, 1680 , 900);
+		scene = new Scene(root, 1680, 900);
 		isGameEnded = true;
 		paused = false;
-		
+
 		// Background
 		Background background;
 		try {
-		    Image backgroundImage = new Image("/images/background.gif");
+			Image backgroundImage = new Image("/images/background.gif");
 
-		    if (backgroundImage.isError()) {
-		        throw new Exception("Image failed to load.");
-		    }
+			if (backgroundImage.isError()) {
+				throw new Exception("Image failed to load.");
+			}
 
-		    BackgroundSize backgroundSize = new BackgroundSize(
-		            BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, true, false);
-		    BackgroundImage bgImage = new BackgroundImage(
-		            backgroundImage,
-		            BackgroundRepeat.REPEAT,
-		            BackgroundRepeat.REPEAT,
-		            BackgroundPosition.CENTER,
-		            backgroundSize);
+			BackgroundSize backgroundSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false,
+					true, false);
+			BackgroundImage bgImage = new BackgroundImage(backgroundImage, BackgroundRepeat.REPEAT,
+					BackgroundRepeat.REPEAT, BackgroundPosition.CENTER, backgroundSize);
 
-		    background = new Background(bgImage);
+			background = new Background(bgImage);
 
 		} catch (Exception e) {
-		    background = new Background(new BackgroundFill(ColorConstants.BACKGROUND_COLOR, null, null));
+			background = new Background(new BackgroundFill(ColorConstants.BACKGROUND_COLOR, null, null));
 		}
-        root.setBackground(background);
+		root.setBackground(background);
 
 		menuPane = new MenuPane(root);
 		settingsPane = new SettingsPane(root);
 		inGameSettingsPane = new InGameSettingsPane(root);
 
 		root.getChildren().add(menuPane);
-		
+
 		SoundManager.playBackgroundMusic();
-		
+
 	}
 
 	public static void newGame() {
@@ -84,12 +79,12 @@ public class GameController {
 		root.getChildren().remove(menuPane);
 		root.getChildren().add(gamePane);
 	}
-	
+
 	public static void goToMenu() {
 		root.getChildren().remove(settingsPane);
 		root.getChildren().add(menuPane);
 	}
-	
+
 	public static void goToSettings() {
 		root.getChildren().remove(menuPane);
 		root.getChildren().add(settingsPane);
@@ -133,7 +128,7 @@ public class GameController {
 	public static boolean isPaused() {
 		return paused;
 	}
-	
+
 	// Root
 	public static VBox getRoot() {
 		return root;
@@ -147,11 +142,5 @@ public class GameController {
 	public static InGameSettingsPane getInGameSettingsPane() {
 		return inGameSettingsPane;
 	}
-	
-	
-
-	
-	
-	
 
 }

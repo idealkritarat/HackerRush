@@ -1,6 +1,5 @@
 package gui.base;
 
-
 import Utils.ColorConstants;
 import Utils.Effects;
 import controller.GameController;

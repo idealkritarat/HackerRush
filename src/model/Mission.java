@@ -46,7 +46,7 @@ public abstract class Mission {
 	}
 
 	public void setHealth(double health) {
-		if (health < 0)
+		if (health <= 0)
 			MissionController.killMission();
 
 		if (health > maxHealth)

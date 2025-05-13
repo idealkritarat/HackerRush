@@ -10,7 +10,7 @@ public class InterruptedMission extends Mission {
 
 	private double interruptionTime;
 	private double nextInterruptionTime;
-	
+
 	public InterruptedMission(String title, String description, double maxHealth, double moneyReward,
 			int experienceReward, double interruptionTime) {
 		super(title, description, maxHealth, moneyReward, experienceReward);
@@ -21,12 +21,12 @@ public class InterruptedMission extends Mission {
 		Thread thread = new Thread(() -> {
 			nextInterruptionTime = interruptionTime;
 			while (!GameController.isGameEnded() && !isMissionEnded) {
-				
+
 				try {
 					if (!GameController.isPaused() && InterruptionController.getCurrentInterruption() == null) {
 						nextInterruptionTime -= 0.05;
-						if(nextInterruptionTime <= 0) {
-							Platform.runLater(() ->{							
+						if (nextInterruptionTime <= 0) {
+							Platform.runLater(() -> {
 								InterruptionController.addInterruption(InterruptionService.generateNewInterruption());
 							});
 							nextInterruptionTime = interruptionTime;
@@ -42,6 +42,5 @@ public class InterruptedMission extends Mission {
 		thread.setDaemon(true);
 		thread.start();
 	}
-	
 
 }

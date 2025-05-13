@@ -10,6 +10,11 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.Border;
+import javafx.scene.layout.BorderStroke;
+import javafx.scene.layout.BorderStrokeStyle;
+import javafx.scene.layout.BorderWidths;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import model.Item;
@@ -31,7 +36,7 @@ public class SpecialItemCardPane extends VBox implements Updatable {
 
 		itemName = new PrimaryText("", 14, true, ColorConstants.PRIMARY_COLOR);
 
-		priceTag = new PrimaryText(String.format("%.2f", item.getPrice()) + "$", 13, false,
+		priceTag = new PrimaryText(String.format("%.2f", item.getPrice()) + "$", 14, false,
 				ColorConstants.PRIMARY_COLOR);
 
 		FormButton buyButton = new FormButton("Buy", 13, true, ColorConstants.PRIMARY_COLOR) {
@@ -41,6 +46,8 @@ public class SpecialItemCardPane extends VBox implements Updatable {
 				item.purchase();
 			}
 		};
+		buyButton.setBorder(new Border(new BorderStroke(ColorConstants.PRIMARY_COLOR, BorderStrokeStyle.SOLID,
+				new CornerRadii(2), BorderWidths.DEFAULT)));
 		buyButton.setPadding(new Insets(5, 20, 5, 20));
 
 		this.getChildren().addAll(itemName, priceTag, buyButton);

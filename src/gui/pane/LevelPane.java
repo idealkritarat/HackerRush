@@ -1,6 +1,7 @@
 package gui.pane;
 
 import Utils.ColorConstants;
+import Utils.Effects;
 import controller.GameController;
 import gui.base.PercentageBar;
 import gui.base.PrimaryText;
@@ -10,6 +11,11 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.Border;
+import javafx.scene.layout.BorderStroke;
+import javafx.scene.layout.BorderStrokeStyle;
+import javafx.scene.layout.BorderWidths;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
@@ -30,7 +36,10 @@ public class LevelPane extends VBox implements Updatable {
 		levelAmount = new PrimaryText("0/100", 13, false, ColorConstants.PRIMARY_COLOR);
 
 		experienceBar = new PercentageBar(ColorConstants.PRIMARY_COLOR);
-
+		experienceBar.setBorder(new Border(new BorderStroke(ColorConstants.PRIMARY_COLOR, BorderStrokeStyle.SOLID,
+				new CornerRadii(Integer.MAX_VALUE), BorderWidths.DEFAULT)));
+		experienceBar.getFillBar().setBackground(new Background(
+				new BackgroundFill(ColorConstants.PRIMARY_COLOR, new CornerRadii(Integer.MAX_VALUE), null)));
 		this.getChildren().addAll(levelTitle, levelAmount, experienceBar);
 		update();
 	}
@@ -60,4 +69,14 @@ public class LevelPane extends VBox implements Updatable {
 		thread.setDaemon(true);
 		thread.start();
 	}
+
+	public void playLevelUpAnimation() {
+		Effects.shakeAndFlashText(levelTitle);
+		Effects.shakeAndFlashText(levelAmount);
+	}
+
+	public PercentageBar getExperienceBar() {
+		return experienceBar;
+	}
+
 }
