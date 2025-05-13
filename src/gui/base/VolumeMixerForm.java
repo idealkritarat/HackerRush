@@ -27,7 +27,7 @@ public abstract class VolumeMixerForm extends HBox {
 		this.setPadding(new Insets(10, 30, 10, 30));
 		this.setBackground(new Background(new BackgroundFill(ColorConstants.BACKGROUND_COLOR, null, null)));
 		this.setBorder(new Border(new BorderStroke(ColorConstants.PRIMARY_COLOR, BorderStrokeStyle.SOLID,
-				new CornerRadii(5), BorderWidths.DEFAULT)));
+				new CornerRadii(Integer.MAX_VALUE), BorderWidths.DEFAULT)));
 		this.setAlignment(Pos.CENTER);
 		Text volumeText = new PrimaryText(text, 30, true, ColorConstants.PRIMARY_COLOR);
 

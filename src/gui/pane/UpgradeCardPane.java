@@ -8,6 +8,8 @@ import gui.base.Updatable;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.Border;
 import javafx.scene.layout.BorderStroke;
 import javafx.scene.layout.BorderStrokeStyle;
@@ -30,8 +32,9 @@ public class UpgradeCardPane extends VBox implements Updatable {
 		super();
 		this.upgrade = upgrade;
 		this.setAlignment(Pos.CENTER);
-		this.setBorder(new Border(new BorderStroke(ColorConstants.PRIMARY_COLOR, BorderStrokeStyle.SOLID,
-				new CornerRadii(8), BorderWidths.DEFAULT)));
+		this.setBackground(new Background(new BackgroundFill(ColorConstants.MENU_BACKGROUND_COLOR, null, null)));
+//		this.setBorder(new Border(new BorderStroke(ColorConstants.PRIMARY_COLOR, BorderStrokeStyle.SOLID,
+//				new CornerRadii(8), BorderWidths.DEFAULT)));
 		this.setPadding(new Insets(10));
 		this.setSpacing(10);
 

@@ -2,7 +2,6 @@ package gui.pane;
 
 import Utils.ColorConstants;
 import gui.base.NavigationBar;
-import javafx.geometry.Insets;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.HBox;
@@ -21,8 +20,7 @@ public class GamePane extends HBox {
 		this.prefWidthProperty().bind(root.widthProperty().multiply(1));
 		this.prefHeightProperty().bind(root.heightProperty().multiply(1));
 
-		this.setBackground(new Background(new BackgroundFill(ColorConstants.BACKGROUND_COLOR, null, null)));
-		this.setPadding(new Insets(10));
+		this.setBackground(new Background(new BackgroundFill(ColorConstants.BACKGROUND_COLOR.deriveColor(0, 1, 1, 0.85), null, null)));
 		this.setSpacing(10);
 
 		// Left

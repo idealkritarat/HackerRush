@@ -6,6 +6,12 @@ import gui.pane.MenuPane;
 import gui.pane.SettingsPane;
 import io.SoundManager;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundPosition;
+import javafx.scene.layout.BackgroundRepeat;
+import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.VBox;
 import model.Player;
 
@@ -25,6 +31,18 @@ public class GameController {
 		scene = new Scene(root, 1680 , 900);
 		isGameEnded = true;
 		paused = false;
+		Image backgroundImage = new Image("/images/background.gif");
+		BackgroundSize backgroundSize = new BackgroundSize(
+                BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, true, false);
+        BackgroundImage bgImage = new BackgroundImage(
+                backgroundImage,
+                BackgroundRepeat.REPEAT,
+                BackgroundRepeat.REPEAT,
+                BackgroundPosition.CENTER,
+                backgroundSize);
+        Background background = new Background(bgImage);
+
+        root.setBackground(background);
 
 		menuPane = new MenuPane(root);
 		settingsPane = new SettingsPane(root);

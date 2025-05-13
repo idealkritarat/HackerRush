@@ -1,8 +1,6 @@
 package io;
 
 import java.net.URL;
-import java.util.ArrayList;
-
 import javafx.scene.media.AudioClip;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
@@ -11,8 +9,6 @@ public class SoundManager {
 	private static double soundEffectVolume = 1;
 	private static double backgroundMusicVolume = 1;
 	private static double masterVolume = 1;
-
-	public static final ArrayList<AudioClip> soundEffects = new ArrayList<AudioClip>();
 
 	public static void updateVolume() {
 		backgroundMusicPlayer.setVolume(backgroundMusicVolume * masterVolume);
