@@ -19,7 +19,7 @@ import javafx.scene.text.FontWeight;
 
 public abstract class FormButton extends Button {
 
-	Color color;
+	private Color color;
 
 	public FormButton(String text, int fontSize, boolean isBold, Color color) {
 		this.color = color;
