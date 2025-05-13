@@ -13,8 +13,8 @@ public class MissionService {
 	private static final double BASE_TIME = 5.0;
 	private static final double TIME_VARIATION = 2.0;
 
-	private static final double BASE_INTERRUPTION_TIME = 6.0;
-	private static final double INTERRUPTION_TIME_VARIATION = 2.0;
+	private static final double BASE_INTERRUPTION_TIME = 1.5;
+	private static final double INTERRUPTION_TIME_VARIATION = 0.5;
 
 	private static final double REWARD_FACTOR = 50.0;
 
