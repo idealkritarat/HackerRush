@@ -1,7 +1,6 @@
 package gui.base;
 
 import Utils.ColorConstants;
-import io.SoundManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Slider;
@@ -19,13 +18,13 @@ import javafx.scene.text.Text;
 
 public abstract class VolumeMixerForm extends HBox {
 	Slider VolumeSlider;
-	
+
 	public VolumeMixerForm(String text) {
 		Region spacer = new Region();
 		HBox.setHgrow(spacer, Priority.ALWAYS);
 		this.setMaxWidth(800);
 		this.setSpacing(20);
-		this.setPadding(new Insets(10,30,10,30));
+		this.setPadding(new Insets(10, 30, 10, 30));
 		this.setBackground(new Background(new BackgroundFill(ColorConstants.BACKGROUND_COLOR, null, null)));
 		this.setBorder(new Border(new BorderStroke(ColorConstants.PRIMARY_COLOR, BorderStrokeStyle.SOLID,
 				new CornerRadii(5), BorderWidths.DEFAULT)));
@@ -44,8 +43,10 @@ public abstract class VolumeMixerForm extends HBox {
 	}
 
 	public abstract void handleSetVolume();
-	
-	public double getSliderValue() {
-		return VolumeSlider.getValue();
+
+	public Slider getSlider() {
+		return VolumeSlider;
 	}
+
+	public abstract void setMixer();
 }

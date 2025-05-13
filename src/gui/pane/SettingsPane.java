@@ -1,30 +1,25 @@
 package gui.pane;
 
 import Utils.ColorConstants;
-import Utils.Effects;
-import application.Main;
 import controller.GameController;
 import gui.base.FormButton;
-import gui.base.PrimarySlider;
 import gui.base.PrimaryText;
 import gui.base.VolumeMixerForm;
 import io.SoundManager;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.Slider;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.Border;
-import javafx.scene.layout.BorderStroke;
-import javafx.scene.layout.BorderStrokeStyle;
-import javafx.scene.layout.BorderWidths;
-import javafx.scene.layout.CornerRadii;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
 public class SettingsPane extends VBox {
+
+	private static VolumeMixerForm masterVolumeForm;
+	private static VolumeMixerForm soundEffectsForm;
+	private static VolumeMixerForm backgroundMusicForm;
+
 	public SettingsPane(Pane root) {
 		this.prefWidthProperty().bind(root.widthProperty().multiply(1));
 		this.prefHeightProperty().bind(root.heightProperty().multiply(1));
@@ -43,31 +38,55 @@ public class SettingsPane extends VBox {
 			}
 		};
 
-		VolumeMixerForm masterVolumeForm = new VolumeMixerForm("Master Volume") {
+		masterVolumeForm = new VolumeMixerForm("Master Volume") {
 
 			@Override
 			public void handleSetVolume() {
-				SoundManager.setMasterVolume(this.getSliderValue());
+				SoundManager.setMasterVolume(this.getSlider().getValue());
+			}
+
+			@Override
+			public void setMixer() {
+				this.getSlider().setValue(SoundManager.getMasterVolume());
+
 			}
 		};
 
-		VolumeMixerForm soundEffectsForm = new VolumeMixerForm("Sound Effects") {
+		soundEffectsForm = new VolumeMixerForm("Sound Effects") {
 
 			@Override
 			public void handleSetVolume() {
-				SoundManager.setSoundEffectsVolume(this.getSliderValue());
+				SoundManager.setSoundEffectsVolume(this.getSlider().getValue());
+			}
+
+			@Override
+			public void setMixer() {
+				this.getSlider().setValue(SoundManager.getSoundEffectVolume());
 			}
 		};
 
-		VolumeMixerForm backgroundMusicForm = new VolumeMixerForm("Background Music") {
+		backgroundMusicForm = new VolumeMixerForm("Background Music") {
 
 			@Override
 			public void handleSetVolume() {
-				SoundManager.setBackgroundMusicVolume(this.getSliderValue());
+				SoundManager.setBackgroundMusicVolume(this.getSlider().getValue());
+			}
+
+			@Override
+			public void setMixer() {
+				this.getSlider().setValue(SoundManager.getBackgroundMusicVolume());
 			}
 		};
+		
+		
 
 		this.getChildren().addAll(settingsText, backToMenuButton, masterVolumeForm, soundEffectsForm,
 				backgroundMusicForm);
+	}
+
+	public static void setMixers() {
+		masterVolumeForm.setMixer();
+		soundEffectsForm.setMixer();
+		backgroundMusicForm.setMixer();
 	}
 }

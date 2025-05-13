@@ -10,11 +10,6 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.Border;
-import javafx.scene.layout.BorderStroke;
-import javafx.scene.layout.BorderStrokeStyle;
-import javafx.scene.layout.BorderWidths;
-import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -38,7 +33,6 @@ public class MissionCardPane extends VBox {
 		Text descriptionText = new PrimaryText(mission.getDescription(), 12, false, ColorConstants.PRIMARY_COLOR);
 		descriptionText.setWrappingWidth(300);
 		this.getChildren().add(descriptionText);
-		
 
 		Text priceText = new PrimaryText("$ " + Double.toString(mission.getMoneyReward()), 12, false,
 				ColorConstants.PRIMARY_COLOR);
@@ -71,15 +65,14 @@ public class MissionCardPane extends VBox {
 		this.getChildren().add(form);
 	}
 
-	
 	private void handleReject() {
 		SoundManager.playRejectMissionSound();
 		MissionController.rejectMission(mission);
 		GameController.getGamePane().getMissionPane().getChildren().remove(this);
 	}
-	
+
 	private void handleAccept() {
-		if(MissionController.getCurrentMission() != null) {
+		if (MissionController.getCurrentMission() != null) {
 			SoundManager.playErrorSound();
 			return;
 		}

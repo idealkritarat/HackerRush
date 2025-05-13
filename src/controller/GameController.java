@@ -1,6 +1,7 @@
 package controller;
 
 import gui.pane.GamePane;
+import gui.pane.InGameSettingsPane;
 import gui.pane.MenuPane;
 import gui.pane.SettingsPane;
 import io.SoundManager;
@@ -15,6 +16,7 @@ public class GameController {
 	private static GamePane gamePane;
 	private static MenuPane menuPane;
 	private static SettingsPane settingsPane;
+	private static InGameSettingsPane inGameSettingsPane;
 	private static boolean isGameEnded;
 	private static boolean paused;
 
@@ -26,6 +28,7 @@ public class GameController {
 
 		menuPane = new MenuPane(root);
 		settingsPane = new SettingsPane(root);
+		inGameSettingsPane = new InGameSettingsPane(root);
 
 		root.getChildren().add(menuPane);
 		
@@ -46,7 +49,6 @@ public class GameController {
 		InterruptionController.setup(gamePane.getInterruptionPane());
 		root.getChildren().remove(menuPane);
 		root.getChildren().add(gamePane);
-		update();
 	}
 	
 	public static void goToMenu() {
@@ -60,10 +62,14 @@ public class GameController {
 	}
 
 	public static void pause() {
+		root.getChildren().remove(gamePane);
+		root.getChildren().add(inGameSettingsPane);
 		paused = true;
 	}
 
 	public static void resume() {
+		root.getChildren().remove(inGameSettingsPane);
+		root.getChildren().add(gamePane);
 		paused = false;
 	}
 
@@ -73,25 +79,6 @@ public class GameController {
 
 	public static boolean isGameEnded() {
 		return isGameEnded;
-	}
-
-	private static void update() {
-		Thread thread = new Thread(() -> {
-			while (!isGameEnded()) {
-				if (paused)
-					continue;
-				try {
-
-					Thread.sleep(20);
-				} catch (InterruptedException e) {
-					e.printStackTrace();
-				}
-			}
-		});
-
-		thread.setDaemon(true);
-		thread.start();
-
 	}
 
 	// Player
@@ -117,6 +104,17 @@ public class GameController {
 	public static VBox getRoot() {
 		return root;
 	}
+
+	// Settings
+	public static SettingsPane getSettingsPane() {
+		return settingsPane;
+	}
+
+	public static InGameSettingsPane getInGameSettingsPane() {
+		return inGameSettingsPane;
+	}
+	
+	
 
 	
 	

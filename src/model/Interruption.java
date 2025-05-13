@@ -15,5 +15,5 @@ public class Interruption {
 	public void setKeyWord(String keyWord) {
 		this.keyWord = keyWord;
 	}
-	
+
 }

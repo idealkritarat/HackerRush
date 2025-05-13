@@ -8,7 +8,7 @@ import model.Item;
 public class InstantDamage extends Item {
 
 	private static final double INSTANT_DAMAGE_PERCENTAGE = 0.3;
-	
+
 	public InstantDamage(String name) {
 		super(name);
 	}
@@ -32,7 +32,8 @@ public class InstantDamage extends Item {
 
 	@Override
 	public void use() {
-		MissionController.getCurrentMission().setHealth(MissionController.getCurrentMission().getHealth() - MissionController.getCurrentMission().getMaxHealth() * INSTANT_DAMAGE_PERCENTAGE);
+		MissionController.getCurrentMission().setHealth(MissionController.getCurrentMission().getHealth()
+				- MissionController.getCurrentMission().getMaxHealth() * INSTANT_DAMAGE_PERCENTAGE);
 	}
 
 	@Override
@@ -40,7 +41,10 @@ public class InstantDamage extends Item {
 		if (MissionController.getCurrentMission() == null) {
 			return name;
 		} else {
-			return name + " (" + String.format("%.2f" ,MissionController.getCurrentMission().getMaxHealth() * INSTANT_DAMAGE_PERCENTAGE) + " dmg.)";
+			return name + " ("
+					+ String.format("%.2f",
+							MissionController.getCurrentMission().getMaxHealth() * INSTANT_DAMAGE_PERCENTAGE)
+					+ " dmg.)";
 		}
 	}
 

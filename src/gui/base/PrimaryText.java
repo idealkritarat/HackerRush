@@ -6,7 +6,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 
-public class PrimaryText extends Text{
+public class PrimaryText extends Text {
 	public PrimaryText(String text, int fontSize, boolean isBold, Color color) {
 		this.setText(text);
 		this.setFont(Font.font("Verdana", isBold ? FontWeight.BOLD : null, null, fontSize));

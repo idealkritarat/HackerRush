@@ -5,7 +5,7 @@ import controller.MissionController;
 import model.Mission;
 
 public class TimeLimitedMission extends Mission {
-	
+
 	private double timeLimit;
 	private double timeLeft;
 
@@ -19,12 +19,12 @@ public class TimeLimitedMission extends Mission {
 		Thread thread = new Thread(() -> {
 			timeLeft = timeLimit;
 			while (!GameController.isGameEnded() && !isMissionEnded) {
-				if (GameController.isPaused())
-					continue;
 				try {
-					timeLeft -= 0.05;
-					if(timeLeft <= 0) {
-						MissionController.dismissMission();
+					if (!GameController.isPaused()) {
+						timeLeft -= 0.05;
+						if (timeLeft <= 0) {
+							MissionController.dismissMission();
+						}
 					}
 					Thread.sleep(50);
 				} catch (InterruptedException e) {
@@ -36,12 +36,11 @@ public class TimeLimitedMission extends Mission {
 		thread.setDaemon(true);
 		thread.start();
 	}
-	
 
 	public double getTimeLeft() {
 		return timeLeft;
 	}
-	
+
 	public void extendTime(double percentage) {
 		timeLeft += percentage * timeLimit;
 	}
@@ -53,7 +52,5 @@ public class TimeLimitedMission extends Mission {
 	public void setTimeLimit(double timeLimit) {
 		this.timeLimit = timeLimit;
 	}
-	
-	
 
 }

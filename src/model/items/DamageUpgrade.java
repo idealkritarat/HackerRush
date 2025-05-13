@@ -29,5 +29,4 @@ public class DamageUpgrade extends Upgrade {
 		ShopController.setDamageMultiplier(getMultiplier());
 	}
 
-
 }

@@ -1,7 +1,5 @@
 package gui.base;
 
-import java.net.URL;
-
 import Utils.ColorConstants;
 import Utils.Effects;
 import io.SoundManager;
@@ -14,7 +12,6 @@ import javafx.scene.layout.BorderStroke;
 import javafx.scene.layout.BorderStrokeStyle;
 import javafx.scene.layout.BorderWidths;
 import javafx.scene.layout.CornerRadii;
-import javafx.scene.media.AudioClip;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.util.Duration;

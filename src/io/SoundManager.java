@@ -2,6 +2,8 @@ package io;
 
 import java.net.URL;
 import java.util.ArrayList;
+
+import javafx.scene.media.AudioClip;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
@@ -10,15 +12,10 @@ public class SoundManager {
 	private static double backgroundMusicVolume = 1;
 	private static double masterVolume = 1;
 
-	private static final ArrayList<MediaPlayer> soundEffects = new ArrayList<>();
+	public static final ArrayList<AudioClip> soundEffects = new ArrayList<AudioClip>();
 
 	public static void updateVolume() {
-		for (MediaPlayer soundEffect : soundEffects) {
-			soundEffect.setVolume(soundEffectVolume * masterVolume);
-		}
-		if (backgroundMusicPlayer != null) {
-			backgroundMusicPlayer.setVolume(backgroundMusicVolume * masterVolume);
-		}
+		backgroundMusicPlayer.setVolume(backgroundMusicVolume * masterVolume);
 	}
 
 	public static void setMasterVolume(double volume) {
@@ -28,9 +25,8 @@ public class SoundManager {
 
 	public static void setSoundEffectsVolume(double volume) {
 		soundEffectVolume = Math.min(1.0, Math.max(0.0, volume));
-		updateVolume();
 	}
-
+	
 	public static void setBackgroundMusicVolume(double volume) {
 		backgroundMusicVolume = Math.min(1.0, Math.max(0.0, volume));
 		updateVolume();
@@ -44,76 +40,138 @@ public class SoundManager {
 		if (musicUrl != null) {
 			Media media = new Media(musicUrl.toString());
 			backgroundMusicPlayer = new MediaPlayer(media);
+
 			backgroundMusicPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-			backgroundMusicPlayer.setVolume(backgroundMusicVolume * masterVolume);
+
 			backgroundMusicPlayer.play();
 		} else {
 			System.err.println("Background music file not found.");
 		}
 	}
 
-	private static MediaPlayer loadMediaPlayer(String path) {
-		try {
-			URL url = SoundManager.class.getResource(path);
-			if (url != null) {
-				MediaPlayer player = new MediaPlayer(new Media(url.toString()));
-				player.setVolume(soundEffectVolume * masterVolume);
-				soundEffects.add(player);
-				return player;
-			} else {
-				System.err.println("Sound file not found: " + path);
-				return null;
-			}
-		} catch (Exception e) {
-			System.err.println("Failed to load sound: " + path + " - " + e.getMessage());
-			return null;
-		}
+	// Click sound
+	public static final AudioClip CLICK_SOUND = loadAudioClip("/sounds/click.wav");
+
+	public static void playClickSound() {
+		if (CLICK_SOUND != null)
+			CLICK_SOUND.setVolume(soundEffectVolume * masterVolume);
+			CLICK_SOUND.play();
 	}
 
-	private static void play(MediaPlayer player) {
-		if (player != null) {
-			player.stop();
-			player.play();
-		}
+	// New mission sound
+	public static final AudioClip NEW_MISSION_SOUND = loadAudioClip("/sounds/newMission.wav");
+
+	public static void playNewMissionSound() {
+		if (NEW_MISSION_SOUND != null)
+			NEW_MISSION_SOUND.setVolume(soundEffectVolume * masterVolume);
+			NEW_MISSION_SOUND.play();
 	}
 
-	public static final MediaPlayer CLICK_SOUND = loadMediaPlayer("/sounds/click.wav");
-	public static void playClickSound() { play(CLICK_SOUND); }
+	// Accept mission sound
+	public static final AudioClip ACCEPT_MISSION_SOUND = loadAudioClip("/sounds/acceptMission.wav");
 
-	public static final MediaPlayer NEW_MISSION_SOUND = loadMediaPlayer("/sounds/newMission.wav");
-	public static void playNewMissionSound() { play(NEW_MISSION_SOUND); }
+	public static void playAcceptMissionSound() {
+		if (ACCEPT_MISSION_SOUND != null)
+			ACCEPT_MISSION_SOUND.setVolume(soundEffectVolume * masterVolume);
+			ACCEPT_MISSION_SOUND.play();
+	}
 
-	public static final MediaPlayer ACCEPT_MISSION_SOUND = loadMediaPlayer("/sounds/acceptMission.wav");
-	public static void playAcceptMissionSound() { play(ACCEPT_MISSION_SOUND); }
+	// Mission success sound
+	public static final AudioClip MISSION_SUCCESS_SOUND = loadAudioClip("/sounds/missionSuccess.wav");
 
-	public static final MediaPlayer MISSION_SUCCESS_SOUND = loadMediaPlayer("/sounds/missionSuccess.wav");
-	public static void playMissionSuccessSound() { play(MISSION_SUCCESS_SOUND); }
+	public static void playMissionSuccessSound() {
+		if (MISSION_SUCCESS_SOUND != null)
+			MISSION_SUCCESS_SOUND.setVolume(soundEffectVolume * masterVolume);
+			MISSION_SUCCESS_SOUND.play();
+	}
 
-	public static final MediaPlayer ERROR_SOUND = loadMediaPlayer("/sounds/error.wav");
-	public static void playErrorSound() { play(ERROR_SOUND); }
+	// Error sound
+	public static final AudioClip ERROR_SOUND = loadAudioClip("/sounds/error.wav");
 
-	public static final MediaPlayer ATTACK_SOUND = loadMediaPlayer("/sounds/attack.wav");
-	public static void playAttackSound() { play(ATTACK_SOUND); }
+	public static void playErrorSound() {
+		if (ERROR_SOUND != null)
+			ERROR_SOUND.setVolume(soundEffectVolume * masterVolume);
+			ERROR_SOUND.play();
+	}
 
-	public static final MediaPlayer BUTTON_HOVER_SOUND = loadMediaPlayer("/sounds/buttonHover.wav");
-	public static void playButtonHoverSound() { play(BUTTON_HOVER_SOUND); }
+	// Attack sound
+	public static final AudioClip ATTACK_SOUND = loadAudioClip("/sounds/attack.wav");
 
-	public static final MediaPlayer REJECT_MISSION_SOUND = loadMediaPlayer("/sounds/rejectMission.wav");
-	public static void playRejectMissionSound() { play(REJECT_MISSION_SOUND); }
+	public static void playAttackSound() {
+		if (ATTACK_SOUND != null)
+			ATTACK_SOUND.setVolume(soundEffectVolume * masterVolume);
+			ATTACK_SOUND.play();
+	}
 
-	public static final MediaPlayer INTERRUPTION_SOUND = loadMediaPlayer("/sounds/interruption.mp3");
+	// Button hover sound
+	public static final AudioClip BUTTON_HOVER_SOUND = loadAudioClip("/sounds/buttonHover.wav");
+
+	public static void playButtonHoverSound() {
+		if (BUTTON_HOVER_SOUND != null)
+			BUTTON_HOVER_SOUND.setVolume(soundEffectVolume * masterVolume);
+			BUTTON_HOVER_SOUND.play();
+	}
+
+	// Reject mission sound
+	public static final AudioClip REJECT_MISSION_SOUND = loadAudioClip("/sounds/rejectMission.wav");
+
+	public static void playRejectMissionSound() {
+		if (REJECT_MISSION_SOUND != null)
+			REJECT_MISSION_SOUND.setVolume(soundEffectVolume * masterVolume);
+			REJECT_MISSION_SOUND.play();
+	}
+
+	// Interruption sound
+	public static final AudioClip INTERRUPTION_SOUND = loadAudioClip("/sounds/interruption.mp3");
+
 	public static void playInterruptionSound() {
-		if (INTERRUPTION_SOUND != null) {
-			INTERRUPTION_SOUND.setCycleCount(MediaPlayer.INDEFINITE);
+		if (INTERRUPTION_SOUND != null)
+			INTERRUPTION_SOUND.setVolume(soundEffectVolume * masterVolume);
+			INTERRUPTION_SOUND.setCycleCount(AudioClip.INDEFINITE);
 			INTERRUPTION_SOUND.play();
-		}
 	}
+
 	public static void stopInterruptionSound() {
 		if (INTERRUPTION_SOUND != null) {
 			INTERRUPTION_SOUND.stop();
 		}
 	}
 
-	public static final MediaPlayer PURCHASE_SOUND = loadMediaPlayer("/sounds/purchase.mp3");
-	public static void playPurchaseSound() { play(PURCHASE_SOUND); }
+	// Purchase sound
+	public static final AudioClip PURCHASE_SOUND = loadAudioClip("/sounds/purchase.mp3");
+
+	public static void playPurchaseSound() {
+		if (PURCHASE_SOUND != null)
+			PURCHASE_SOUND.setVolume(soundEffectVolume * masterVolume);
+			PURCHASE_SOUND.play();
+	}
+
+	// Helper method to safely load audio clips
+	private static AudioClip loadAudioClip(String path) {
+		try {
+			URL url = SoundManager.class.getResource(path);
+
+			AudioClip audioClip = url != null ? new AudioClip(url.toString()) : null;
+
+			return audioClip;
+		} catch (Exception e) {
+			System.err.println("Failed to load sound: " + path + " - " + e.getMessage());
+			return null;
+		}
+	}
+
+	public static double getSoundEffectVolume() {
+		return soundEffectVolume;
+	}
+
+	public static double getBackgroundMusicVolume() {
+		return backgroundMusicVolume;
+	}
+
+	public static double getMasterVolume() {
+		return masterVolume;
+	}
+	
+	
+
 }

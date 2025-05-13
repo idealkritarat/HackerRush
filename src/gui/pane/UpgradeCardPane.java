@@ -2,17 +2,12 @@ package gui.pane;
 
 import Utils.ColorConstants;
 import controller.GameController;
-import controller.MissionController;
 import gui.base.FormButton;
-import gui.base.PrimaryButton;
 import gui.base.PrimaryText;
 import gui.base.Updatable;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Cursor;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.Border;
 import javafx.scene.layout.BorderStroke;
 import javafx.scene.layout.BorderStrokeStyle;
@@ -21,8 +16,6 @@ import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import model.Upgrade;
 
@@ -44,7 +37,8 @@ public class UpgradeCardPane extends VBox implements Updatable {
 
 		PrimaryText upgradeName = new PrimaryText(upgrade.getName(), 14, true, ColorConstants.PRIMARY_COLOR);
 
-		priceTag = new PrimaryText(String.format("%.2f", upgrade.getPrice()) + "$", 13, false, ColorConstants.PRIMARY_COLOR);
+		priceTag = new PrimaryText(String.format("%.2f", upgrade.getPrice()) + "$", 13, false,
+				ColorConstants.PRIMARY_COLOR);
 
 		FormButton buyButton = new FormButton("Buy", 13, true, ColorConstants.PRIMARY_COLOR) {
 
@@ -72,15 +66,15 @@ public class UpgradeCardPane extends VBox implements Updatable {
 	public void update() {
 		Thread thread = new Thread(() -> {
 			while (!GameController.isGameEnded()) {
-				if (GameController.isPaused())
-					continue;
 				try {
-					Platform.runLater(() -> {
-						priceTag.setText(String.format("%.2f", upgrade.getPrice()) + "$");
-						currentValue.setText("x" + String.format("%.2f", upgrade.getMultiplier()));
-						nextValue.setText(">>>" + String.format("%.2f", upgrade.getNextLevelMultiplier()));
-
-					});
+					if (!GameController.isPaused()) {						
+						Platform.runLater(() -> {
+							priceTag.setText(String.format("%.2f", upgrade.getPrice()) + "$");
+							currentValue.setText("x" + String.format("%.2f", upgrade.getMultiplier()));
+							nextValue.setText(">>>" + String.format("%.2f", upgrade.getNextLevelMultiplier()));
+							
+						});
+					}
 					Thread.sleep(20);
 				} catch (InterruptedException e) {
 					e.printStackTrace();

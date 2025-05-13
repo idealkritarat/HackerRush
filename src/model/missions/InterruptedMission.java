@@ -21,15 +21,16 @@ public class InterruptedMission extends Mission {
 		Thread thread = new Thread(() -> {
 			nextInterruptionTime = interruptionTime;
 			while (!GameController.isGameEnded() && !isMissionEnded) {
-				if (GameController.isPaused() || InterruptionController.getCurrentInterruption() != null)
-					continue;
+				
 				try {
-					nextInterruptionTime -= 0.05;
-					if(nextInterruptionTime <= 0) {
-						Platform.runLater(() ->{							
-							InterruptionController.addInterruption(InterruptionService.generateNewInterruption());
-						});
-						nextInterruptionTime = interruptionTime;
+					if (!GameController.isPaused() && InterruptionController.getCurrentInterruption() == null) {
+						nextInterruptionTime -= 0.05;
+						if(nextInterruptionTime <= 0) {
+							Platform.runLater(() ->{							
+								InterruptionController.addInterruption(InterruptionService.generateNewInterruption());
+							});
+							nextInterruptionTime = interruptionTime;
+						}
 					}
 					Thread.sleep(50);
 				} catch (InterruptedException e) {

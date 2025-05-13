@@ -1,7 +1,6 @@
 package gui.pane;
 
 import Utils.ColorConstants;
-import controller.MissionController;
 import gui.base.NavigationBar;
 import javafx.geometry.Insets;
 import javafx.scene.layout.Background;
@@ -41,20 +40,18 @@ public class GamePane extends HBox {
 		interruptionPane = new InterruptionPane();
 		interruptionPane.prefHeightProperty().bind(leftNavigationBar.heightProperty().multiply(0.4));
 
-//		InterruptionController.setup(interruptionPane);
 		leftNavigationBar.getChildren().addAll(statusPane, upgradePane, interruptionPane);
 
 		// Center
 		hackPane = new HackPane();
 		hackPane.prefWidthProperty().bind(this.widthProperty().multiply(0.5));
-		
+
 		// Right
 		VBox rightNavigationBar = new NavigationBar(this, 0.25);
 
 		// MissionPane
 		missionPane = new MissionPane();
 		missionPane.prefHeightProperty().bind(rightNavigationBar.heightProperty().multiply(0.8));
-//		MissionController.setup(missionPane);
 
 		// LevelPane
 		levelPane = new LevelPane();

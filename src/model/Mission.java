@@ -24,9 +24,9 @@ public abstract class Mission {
 		this.experienceReward = experienceReward;
 		this.isMissionEnded = false;
 	}
-	
+
 	public abstract void start();
-	
+
 	// Hacking
 	public void hack(double damage) {
 		this.setHealth(health - damage * ShopController.getDamageMultiplier());
@@ -54,7 +54,7 @@ public abstract class Mission {
 		else
 			this.health = health;
 	}
-	
+
 	public void end() {
 		InterruptionController.killCurrentInterruption();
 		this.isMissionEnded = true;
@@ -94,7 +94,7 @@ public abstract class Mission {
 	public void setDescription(String description) {
 		this.description = description;
 	}
-	
+
 	public double getHealthPercentage() {
 		return this.health / this.maxHealth;
 	}

@@ -2,7 +2,6 @@ package gui.pane;
 
 import Utils.ColorConstants;
 import controller.GameController;
-import controller.MissionController;
 import gui.base.FormButton;
 import gui.base.PrimaryText;
 import gui.base.Updatable;
@@ -14,7 +13,6 @@ import javafx.scene.layout.BorderStroke;
 import javafx.scene.layout.BorderStrokeStyle;
 import javafx.scene.layout.BorderWidths;
 import javafx.scene.layout.CornerRadii;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import model.Item;
@@ -37,7 +35,7 @@ public class SpecialItemCardPane extends VBox implements Updatable {
 
 		itemName = new PrimaryText("", 14, true, ColorConstants.PRIMARY_COLOR);
 //		itemName.setWrappingWidth(300);
-		
+
 		priceTag = new PrimaryText(String.format("%.2f", item.getPrice()) + "$", 13, false,
 				ColorConstants.PRIMARY_COLOR);
 
@@ -59,11 +57,11 @@ public class SpecialItemCardPane extends VBox implements Updatable {
 	public void update() {
 		Thread thread = new Thread(() -> {
 			while (!GameController.isGameEnded()) {
-				if (GameController.isPaused())
-					continue;
 				try {
-					Platform.runLater(() -> priceTag.setText(String.format("%.2f", item.getPrice()) + "$"));
-					Platform.runLater(() -> itemName.setText(item.getName()));
+					if (!GameController.isPaused()) {
+						Platform.runLater(() -> priceTag.setText(String.format("%.2f", item.getPrice()) + "$"));
+						Platform.runLater(() -> itemName.setText(item.getName()));
+					}
 
 					Thread.sleep(20);
 				} catch (InterruptedException e) {

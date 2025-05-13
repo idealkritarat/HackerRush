@@ -2,7 +2,6 @@ package gui.pane;
 
 import Utils.ColorConstants;
 import gui.base.PrimaryText;
-import gui.base.Updatable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.layout.Background;
@@ -10,7 +9,6 @@ import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import model.Mission;
-import service.MissionService;
 
 public class MissionPane extends VBox {
 

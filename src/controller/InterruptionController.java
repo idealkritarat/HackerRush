@@ -20,8 +20,12 @@ public class InterruptionController {
 		Thread thread = new Thread(() -> {
 			while (!GameController.isGameEnded()) {
 				try {
-					if(currentInterruption != null) {
-						MissionController.getCurrentMission().setHealth(MissionController.getCurrentMission().getHealth() + MissionController.getCurrentMission().getMaxHealth() * 0.01);
+					if (!GameController.isPaused()) {
+						if (currentInterruption != null) {
+							MissionController.getCurrentMission()
+									.setHealth(MissionController.getCurrentMission().getHealth()
+											+ MissionController.getCurrentMission().getMaxHealth() * 0.01);
+						}
 					}
 					Thread.sleep(50);
 				} catch (InterruptedException e) {
@@ -34,12 +38,12 @@ public class InterruptionController {
 		thread.start();
 
 	}
-	
+
 	public static void killCurrentInterruption() {
 		SoundManager.stopInterruptionSound();
 		InterruptionController.setCurrentInterruption(null);
 	}
-	
+
 	public static void addInterruption(Interruption interruption) {
 		SoundManager.playInterruptionSound();
 		setCurrentInterruption(interruption);
@@ -61,7 +65,5 @@ public class InterruptionController {
 	public static void setCurrentInterruption(Interruption currentInterruption) {
 		InterruptionController.currentInterruption = currentInterruption;
 	}
-
-	
 
 }

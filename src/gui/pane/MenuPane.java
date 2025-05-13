@@ -35,7 +35,7 @@ public class MenuPane extends VBox {
 			}
 
 		};
-		
+
 		startButton.setPrefWidth(300);
 
 		FormButton settingsButton = new FormButton("SETTINGS", 30, true, ColorConstants.PRIMARY_COLOR) {
@@ -43,6 +43,7 @@ public class MenuPane extends VBox {
 			@Override
 			public void handleMouseClicked() {
 				GameController.goToSettings();
+				SettingsPane.setMixers();
 				SoundManager.playClickSound();
 			}
 
@@ -57,7 +58,7 @@ public class MenuPane extends VBox {
 				Main.closeWindow();
 				GameController.pause();
 			}
-			
+
 		};
 		leaveButton.setPrefWidth(300);
 

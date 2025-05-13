@@ -69,27 +69,27 @@ public class MissionController {
 		Thread thread = new Thread(() -> {
 			nextMissionTime = MISSION_TIME;
 			while (!GameController.isGameEnded()) {
-				if (GameController.isPaused())
-					continue;
 				try {
-					Platform.runLater(() -> {
-						missionPane.getMissionTimeText()
-								.setText("NEXT MISSION IN: " + String.format("%.2f", nextMissionTime));
-					});
-					if (awaitingMissions.size() < AWAITING_MISSION_COUNT_LIMIT && nextMissionTime <= 0) {
-						Mission mission = MissionService.generateNewMission();
+					if (!GameController.isPaused()) {
 						Platform.runLater(() -> {
-							missionPane.addMission(mission);
+							missionPane.getMissionTimeText()
+									.setText("NEXT MISSION IN: " + String.format("%.2f", nextMissionTime));
 						});
-						nextMissionTime = MISSION_TIME;
-						awaitingMissions.add(mission);
-						SoundManager.playNewMissionSound();
-					} else {
-						nextMissionTime -= 0.05;
+						if (awaitingMissions.size() < AWAITING_MISSION_COUNT_LIMIT && nextMissionTime <= 0) {
+							Mission mission = MissionService.generateNewMission();
+							Platform.runLater(() -> {
+								missionPane.addMission(mission);
+							});
+							nextMissionTime = MISSION_TIME;
+							awaitingMissions.add(mission);
+							SoundManager.playNewMissionSound();
+						} else {
+							nextMissionTime -= 0.05;
 
+						}
+						if (nextMissionTime < 0)
+							nextMissionTime = 0;
 					}
-					if (nextMissionTime < 0)
-						nextMissionTime = 0;
 					Thread.sleep(50);
 				} catch (InterruptedException e) {
 					e.printStackTrace();

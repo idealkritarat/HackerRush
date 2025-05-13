@@ -34,7 +34,7 @@ public class Player {
 	public void setMoney(double money) {
 		this.money = money;
 	}
-	
+
 	public void purchase(double price) {
 		this.money -= price;
 	}
