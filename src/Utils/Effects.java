@@ -14,7 +14,7 @@ import javafx.scene.text.Text;
 import javafx.util.Duration;
 
 public class Effects {
-	public static final Glow GLOW = new Glow(1);
+	public static final Glow GLOW = new Glow(0.7);
 	
 	public static void shakeAndFlashText(Text text) {
 	    TranslateTransition shake = new TranslateTransition(Duration.millis(50), text);

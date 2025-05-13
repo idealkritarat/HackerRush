@@ -4,7 +4,6 @@ import Utils.ColorConstants;
 import application.Main;
 import controller.GameController;
 import gui.base.FormButton;
-import gui.base.PrimaryButton;
 import gui.base.PrimaryText;
 import io.SoundManager;
 import javafx.geometry.Insets;
@@ -43,6 +42,7 @@ public class MenuPane extends VBox {
 
 			@Override
 			public void handleMouseClicked() {
+				GameController.goToSettings();
 				SoundManager.playClickSound();
 			}
 

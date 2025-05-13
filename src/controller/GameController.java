@@ -2,6 +2,7 @@ package controller;
 
 import gui.pane.GamePane;
 import gui.pane.MenuPane;
+import gui.pane.SettingsPane;
 import io.SoundManager;
 import javafx.scene.Scene;
 import javafx.scene.layout.VBox;
@@ -13,6 +14,7 @@ public class GameController {
 	private static Scene scene;
 	private static GamePane gamePane;
 	private static MenuPane menuPane;
+	private static SettingsPane settingsPane;
 	private static boolean isGameEnded;
 	private static boolean paused;
 
@@ -23,11 +25,11 @@ public class GameController {
 		paused = false;
 
 		menuPane = new MenuPane(root);
+		settingsPane = new SettingsPane(root);
 
 		root.getChildren().add(menuPane);
 		
 		SoundManager.playBackgroundMusic();
-		SoundManager.setGlobalVolume(0.5);
 		
 	}
 
@@ -45,6 +47,16 @@ public class GameController {
 		root.getChildren().remove(menuPane);
 		root.getChildren().add(gamePane);
 		update();
+	}
+	
+	public static void goToMenu() {
+		root.getChildren().remove(settingsPane);
+		root.getChildren().add(menuPane);
+	}
+	
+	public static void goToSettings() {
+		root.getChildren().remove(menuPane);
+		root.getChildren().add(settingsPane);
 	}
 
 	public static void pause() {
@@ -96,9 +108,18 @@ public class GameController {
 		return menuPane;
 	}
 
-	// Pause
+	// is Paused
 	public static boolean isPaused() {
 		return paused;
 	}
+	
+	// Root
+	public static VBox getRoot() {
+		return root;
+	}
+
+	
+	
+	
 
 }
